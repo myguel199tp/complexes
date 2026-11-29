@@ -74,7 +74,9 @@ export default function Page() {
             name="Básico"
             support="Soporte estándar de la plataforma"
             items={[
-              "Asistente con IA sin límite de canal",
+              // "sin límite de canal" se leía como IA sin límite; el Básico
+              // tiene 5 consultas al mes (`AI_LIMITS_BY_PLAN`).
+              "Lary, el asistente con IA, dentro del cupo de consultas del plan",
               "Mesa de ayuda por los canales de la plataforma",
               "Atención en orden de llegada",
             ]}

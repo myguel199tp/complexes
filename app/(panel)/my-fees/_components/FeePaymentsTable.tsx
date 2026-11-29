@@ -26,6 +26,7 @@ import { useConjuntoStore } from "@/app/(sets)/ensemble/components/use-store";
 import { AdminFeePayment } from "../services/admin-fee-payment";
 import { route } from "@/app/_domain/constants/routes";
 import { Button, InputField } from "@/app/components/ui/form";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 // 👇 tipado de cuenta bancaria
 
@@ -34,6 +35,10 @@ export default function FeePaymentsTable() {
     useFeePaymentsTable();
 
   const router = useRouter();
+
+  // El contador ve las cuotas y las cuentas, pero no genera, edita ni cambia
+  // nada: sin columna de acciones ni botones en el menú de la cuenta.
+  const { canManage } = useFinanceAccess();
 
   const {
     mutate: generateFees,
@@ -138,7 +143,7 @@ export default function FeePaymentsTable() {
     "Días aviso",
     "Generación",
     "Creado",
-    "Acciones",
+    ...(canManage ? ["Acciones"] : []),
   ];
 
   const filteredRows = data
@@ -191,6 +196,7 @@ export default function FeePaymentsTable() {
         vez y no se sabía cuál configuración estaba corriendo. Se compara contra
         la fila para que solo se bloquee la suya.
       */
+      ...(canManage ? [
       <div key={`actions-${item.id}`} className="flex gap-2">
         <button
           onClick={() => generateFees(item.id)}
@@ -220,6 +226,7 @@ export default function FeePaymentsTable() {
           Eliminar
         </button>
       </div>,
+      ] : []),
     ]);
 
   const cellClasses = filteredRows.map(() =>
@@ -300,13 +307,15 @@ export default function FeePaymentsTable() {
             </Text>
           )}
 
-          <button
-            type="button"
-            onClick={() => router.push(route.myuser)}
-            className="mt-2 text-xs font-semibold text-cyan-700 underline"
-          >
-            Configurar coeficientes en Usuarios
-          </button>
+          {canManage && (
+            <button
+              type="button"
+              onClick={() => router.push(route.myuser)}
+              className="mt-2 text-xs font-semibold text-cyan-700 underline"
+            >
+              Configurar coeficientes en Usuarios
+            </button>
+          )}
         </div>
       )}
 
@@ -350,21 +359,23 @@ export default function FeePaymentsTable() {
                         Principal
                       </span>
                     ) : (
-                      <button
-                        type="button"
-                        className="text-xs text-blue-600 underline disabled:opacity-50"
-                        onClick={() => setPrimary(b.id)}
-                        disabled={updatingAccount}
-                      >
-                        Hacer principal
-                      </button>
+                      canManage && (
+                        <button
+                          type="button"
+                          className="text-xs text-blue-600 underline disabled:opacity-50"
+                          onClick={() => setPrimary(b.id)}
+                          disabled={updatingAccount}
+                        >
+                          Hacer principal
+                        </button>
+                      )
                     )}
 
                     {/*
                       La última cuenta no se puede quitar: sin cuenta activa el
                       módulo de cuotas queda bloqueado.
                     */}
-                    {accounts.length > 1 && (
+                    {canManage && accounts.length > 1 && (
                       <button
                         type="button"
                         className="text-xs text-red-600 underline disabled:opacity-50"
@@ -386,24 +397,28 @@ export default function FeePaymentsTable() {
                         <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
                           Recibe pagos en línea
                         </span>
-                        <button
-                          type="button"
-                          className="text-xs text-red-600 underline disabled:opacity-50"
-                          onClick={() => changeOnlinePayments(null)}
-                          disabled={updatingAccount}
-                        >
-                          Apagar pagos en línea
-                        </button>
+                        {canManage && (
+                          <button
+                            type="button"
+                            className="text-xs text-red-600 underline disabled:opacity-50"
+                            onClick={() => changeOnlinePayments(null)}
+                            disabled={updatingAccount}
+                          >
+                            Apagar pagos en línea
+                          </button>
+                        )}
                       </>
                     ) : (
-                      <button
-                        type="button"
-                        className="text-xs text-blue-600 underline disabled:opacity-50"
-                        onClick={fromBankMenu(() => setToEnableOnline(b))}
-                        disabled={updatingAccount || !b.isActive}
-                      >
-                        Recibir pagos en línea aquí
-                      </button>
+                      canManage && (
+                        <button
+                          type="button"
+                          className="text-xs text-blue-600 underline disabled:opacity-50"
+                          onClick={fromBankMenu(() => setToEnableOnline(b))}
+                          disabled={updatingAccount || !b.isActive}
+                        >
+                          Recibir pagos en línea aquí
+                        </button>
+                      )
                     )}
                   </div>
 
@@ -420,31 +435,36 @@ export default function FeePaymentsTable() {
                             ?.label ?? "Llave"}{" "}
                           <span className="font-mono">{b.breBKey}</span>
                         </span>
-                        <button
-                          type="button"
-                          className="text-xs text-blue-600 underline"
-                          onClick={fromBankMenu(() => setBreBAccount(b))}
-                        >
-                          Cambiar
-                        </button>
-                        <button
-                          type="button"
-                          className="text-xs text-red-600 underline disabled:opacity-50"
-                          disabled={removeBreB.isPending}
-                          onClick={() => {
-                            if (
-                              window.confirm(
-                                "¿Quitar la llave Bre-B? Los residentes dejarán de verla.",
-                              )
-                            ) {
-                              removeBreB.mutate(b.id);
-                            }
-                          }}
-                        >
-                          Quitar
-                        </button>
+                        {canManage && (
+                          <>
+                            <button
+                              type="button"
+                              className="text-xs text-blue-600 underline"
+                              onClick={fromBankMenu(() => setBreBAccount(b))}
+                            >
+                              Cambiar
+                            </button>
+                            <button
+                              type="button"
+                              className="text-xs text-red-600 underline disabled:opacity-50"
+                              disabled={removeBreB.isPending}
+                              onClick={() => {
+                                if (
+                                  window.confirm(
+                                    "¿Quitar la llave Bre-B? Los residentes dejarán de verla.",
+                                  )
+                                ) {
+                                  removeBreB.mutate(b.id);
+                                }
+                              }}
+                            >
+                              Quitar
+                            </button>
+                          </>
+                        )}
                       </>
                     ) : (
+                      canManage &&
                       b.isActive && (
                         <button
                           type="button"
@@ -466,15 +486,17 @@ export default function FeePaymentsTable() {
               </Text>
             )}
 
-            <Button
-              type="button"
-              colVariant="success"
-              rounded="sm"
-              size="full"
-              onClick={fromBankMenu(() => setShowAddAccount(true))}
-            >
-              Agregar cuenta
-            </Button>
+            {canManage && (
+              <Button
+                type="button"
+                colVariant="success"
+                rounded="sm"
+                size="full"
+                onClick={fromBankMenu(() => setShowAddAccount(true))}
+              >
+                Agregar cuenta
+              </Button>
+            )}
           </div>
         )}
       </div>
@@ -497,7 +519,7 @@ export default function FeePaymentsTable() {
           "8%",
           "9%",
           "12%",
-        ]}
+        ].slice(0, headers.length)}
       />
 
       <Modal

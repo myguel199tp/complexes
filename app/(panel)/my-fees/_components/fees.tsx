@@ -14,8 +14,9 @@ import CollectionAgreements from "./collection-agreements/collection-agreements"
 import Portfolio from "./portfolio";
 import { Tabs } from "@/app/components/ui/form";
 import { BsFileEarmarkSpreadsheet } from "react-icons/bs";
-import { useSession } from "@/app/components/session-provider";
 import InitialBalanceImportModal from "./InitialBalanceImportModal";
+import FinesList from "./fines-list";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 /**
  * Pantalla de cuotas.
@@ -35,9 +36,9 @@ export default function Fees() {
   const { features } = usePlanFeatures();
   const [loading, setLoading] = useState(false);
   const [showImport, setShowImport] = useState(false);
-  const { session } = useSession();
-  // Cargar saldos es de la administración; el backend lo exige igual.
-  const isStaff = !!session?.roles?.includes("employee");
+  // Cargar saldos y crear cuotas es de la administración; el contador solo
+  // consulta. El backend lo exige igual.
+  const { canManage: isStaff } = useFinanceAccess();
 
   /*
     Para el conjunto que llega de otra plataforma: sin saldo inicial no se le
@@ -99,6 +100,11 @@ export default function Fees() {
           },
         ]
       : []),
+    {
+      // Ingreso del conjunto: el contador las cuadra con el recaudo.
+      label: "Multas",
+      children: <FinesList />,
+    },
   ];
 
   return (
@@ -106,20 +112,24 @@ export default function Fees() {
       key={language}
       className="flex flex-col w-full min-h-screen p-4 box-border"
     >
-      <HeaderAction
-        title="Cuotas agregadas"
-        tooltip="Agrega las cuotas"
-        onClick={handleNavigate}
-        icon={
-          loading ? (
-            <ImSpinner9 className="animate-spin text-white text-xl" />
-          ) : (
-            <CiViewTable color="white" size={34} />
-          )
-        }
-        idicative="Agrega las cuotas"
-        {...importAction}
-      />
+      {isStaff ? (
+        <HeaderAction
+          title="Cuotas agregadas"
+          tooltip="Agrega las cuotas"
+          onClick={handleNavigate}
+          icon={
+            loading ? (
+              <ImSpinner9 className="animate-spin text-white text-xl" />
+            ) : (
+              <CiViewTable color="white" size={34} />
+            )
+          }
+          idicative="Agrega las cuotas"
+          {...importAction}
+        />
+      ) : (
+        <HeaderAction title="Cuotas y cartera" />
+      )}
 
       {isStaff && (
         <InitialBalanceImportModal

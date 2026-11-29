@@ -9,6 +9,7 @@ import { useConjuntoStore } from "@/app/(sets)/ensemble/components/use-store";
 import { useOpenExpenseFile } from "@/app/(panel)/my-expense-approvals/_components/use-expense-approvals";
 import { DataExpenseServices } from "../../services/dataExpenseServices";
 import { ExpenseResponse } from "../../services/response/expenseResponse";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 const api = new DataExpenseServices();
 
@@ -52,6 +53,7 @@ export default function PaymentCell({ expense }: { expense: ExpenseResponse }) {
   const [error, setError] = useState<string | null>(null);
   const pay = usePayExpenseMutation();
   const openFile = useOpenExpenseFile();
+  const { canManage } = useFinanceAccess();
 
   if (expense.paidAt) {
     return (
@@ -88,6 +90,15 @@ export default function PaymentCell({ expense }: { expense: ExpenseResponse }) {
     return (
       <span className="text-xs text-gray-500 dark:text-gray-400">
         No se paga
+      </span>
+    );
+  }
+
+  // Pagar es de la administración: el contador solo ve que falta.
+  if (!canManage) {
+    return (
+      <span className="text-xs text-gray-500 dark:text-gray-400">
+        Por pagar
       </span>
     );
   }

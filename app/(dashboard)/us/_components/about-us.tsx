@@ -25,30 +25,16 @@ interface ModuleMeta {
   category: Category;
   status: Status;
   /**
-   * Acceso en [Básico, Oro, Platino].
+   * Acceso en [Básico, Oro, Platino], tal como lo da el backend.
    *
-   * `key` indica de qué entrada de `plans_features` (locales) salió el dato
-   * originalmente. Cuando es `null`, el módulo no está en esa tabla y la
-   * disponibilidad es un supuesto comercial que hay que confirmar antes de
-   * publicar.
-   *
-   * Tener `key` ya no garantiza que coincida con la tabla: varias entradas se
-   * ajustaron a mano por decisión comercial y `plans_features` se quedó como
-   * estaba. Este arreglo es la fuente de lo que se pinta en las tarjetas; la
-   * tabla, la de lo que se lee en el comparador de planes. Si las dos tienen
-   * que decir lo mismo, hay que igualarlas a propósito.
+   * `key` es la entrada de `plans_features` (locales) que describe lo mismo en
+   * el cotizador; `null` si el cotizador no la lista aparte. Las dos fuentes
+   * dicen lo mismo a propósito: si una cambia, se cambia la otra.
    */
   plans: [Access, Access, Access];
   key: string | null;
 }
 
-/**
- * Catálogo de módulos. El título y la descripción viven en los locales
- * (`serviciosBeneficio`) para que sigan traducidos; aquí solo va la metadata
- * de presentación. El campo `i` es explícito a propósito: si alguien agrega
- * una entrada en medio del arreglo de idiomas, se rompe de forma visible y no
- * en silencio.
- */
 /** Posición dentro de `plans`: 0 Básico, 1 Oro, 2 Platino. */
 type PlanIndex = 0 | 1 | 2;
 
@@ -56,210 +42,20 @@ const Y: Access = "yes";
 const L: Access = "lim";
 const N: Access = "no";
 
+/**
+ * Catálogo de módulos con su acceso por plan, igual al backend:
+ * `src/common/plan-features.ts` (qué abre Oro y qué solo Platino) y los cupos
+ * de cada módulo. "lim" es que el plan lo trae con tope (al mes, por unidad o
+ * a la vez); "yes", sin tope. Si cambia una regla allá, cambia aquí y en
+ * `plans_features` (cotizador y pantalla de pago).
+ *
+ * El título y la descripción viven en los locales (`serviciosBeneficio`) para
+ * que sigan traducidos; aquí solo va la metadata de presentación. El campo `i`
+ * es explícito a propósito: si alguien agrega una entrada en medio del arreglo
+ * de idiomas, se rompe de forma visible y no en silencio.
+ */
 const CATALOG: ModuleMeta[] = [
-  // ── Con dato en `plans_features` ───────────────────────────────────────
-  {
-    i: 4,
-    icon: "💰",
-    category: "economia",
-    status: "ready",
-    plans: [N, L, L],
-    key: "inmuebles",
-  },
-  {
-    i: 5,
-    icon: "📞",
-    category: "seguridad",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "citofonia",
-  },
-  {
-    i: 6,
-    icon: "👥",
-    category: "admin",
-    status: "ready",
-    plans: [N, Y, Y],
-    key: "familiares",
-  },
-  {
-    i: 7,
-    icon: "📢",
-    category: "comunicacion",
-    status: "ready",
-    plans: [N, L, Y],
-    key: "comunciaciones",
-  },
-  {
-    i: 10,
-    icon: "📝",
-    category: "admin",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "registroInterno",
-  },
-  {
-    i: 11,
-    icon: "📰",
-    category: "comunicacion",
-    status: "ready",
-    plans: [L, L, Y],
-    key: "cartelera",
-  },
-  {
-    i: 12,
-    icon: "🛒",
-    category: "economia",
-    status: "ready",
-    plans: [L, L, L],
-    key: "productos",
-  },
-  {
-    i: 13,
-    icon: "📊",
-    category: "admin",
-    status: "ready",
-    plans: [N, L, Y],
-    key: "balance",
-  },
-  {
-    i: 14,
-    icon: "🗣️",
-    category: "comunidad",
-    status: "ready",
-    plans: [N, L, Y],
-    key: "foro",
-  },
-  {
-    i: 15,
-    icon: "📂",
-    category: "admin",
-    status: "ready",
-    plans: [L, L, Y],
-    key: "documentos",
-  },
-  {
-    i: 16,
-    icon: "🛠️",
-    category: "admin",
-    status: "ready",
-    plans: [N, Y, Y],
-    key: "mantenimientos",
-  },
-  {
-    i: 17,
-    icon: "🗳️",
-    category: "admin",
-    status: "ready",
-    plans: [N, L, Y],
-    key: "asambleas",
-  },
-  {
-    i: 18,
-    icon: "🏨",
-    category: "economia",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "registroExtermo",
-  },
-  {
-    i: 19,
-    icon: "🤖",
-    category: "ia",
-    status: "ready",
-    plans: [L, L, Y],
-    key: "agente",
-  },
-  {
-    i: 20,
-    icon: "🏪",
-    category: "economia",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "productos",
-  },
-  {
-    i: 21,
-    icon: "🤝",
-    category: "economia",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "alianzas",
-  },
-  {
-    i: 25,
-    icon: "🏊",
-    category: "comunidad",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "social",
-  },
-  {
-    i: 26,
-    icon: "🧾",
-    category: "admin",
-    status: "ready",
-    plans: [N, Y, Y],
-    key: "pazsalvos",
-  },
-  {
-    i: 27,
-    icon: "📮",
-    category: "comunicacion",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "pqr",
-  },
-  {
-    i: 32,
-    icon: "💵",
-    category: "admin",
-    status: "ready",
-    plans: [L, Y, Y],
-    key: "gastos",
-  },
-  {
-    i: 33,
-    icon: "💳",
-    category: "admin",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "pagos",
-  },
-  {
-    i: 34,
-    icon: "🏬",
-    category: "economia",
-    status: "ready",
-    plans: [Y, Y, Y],
-    key: "locales",
-  },
-  {
-    i: 35,
-    icon: "🔑",
-    category: "economia",
-    status: "ready",
-    plans: [N, L, Y],
-    key: "locales",
-  },
-  {
-    i: 38,
-    icon: "🧑‍🔧",
-    category: "admin",
-    status: "ready",
-    plans: [N, N, Y],
-    key: "colaboradores",
-  },
-  {
-    i: 39,
-    icon: "🎫",
-    category: "economia",
-    status: "ready",
-    plans: [N, N, Y],
-    key: "alianzas",
-  },
-
-  // ── Sin dato en `plans_features`: supuesto pendiente de confirmar ──────
+  // ── Todos los planes ──────────────────────────────────────────────────
   {
     i: 0,
     icon: "🔒",
@@ -276,6 +72,7 @@ const CATALOG: ModuleMeta[] = [
     plans: [Y, Y, Y],
     key: null,
   },
+  // El foro, que la tarjeta menciona, es desde Oro; el resto, de todos.
   {
     i: 2,
     icon: "🏘️",
@@ -285,12 +82,12 @@ const CATALOG: ModuleMeta[] = [
     key: null,
   },
   {
-    i: 3,
-    icon: "🏖️",
-    category: "economia",
+    i: 5,
+    icon: "📞",
+    category: "seguridad",
     status: "ready",
-    plans: [L, L, Y],
-    key: null,
+    plans: [Y, Y, Y],
+    key: "citofonia",
   },
   {
     i: 8,
@@ -305,8 +102,40 @@ const CATALOG: ModuleMeta[] = [
     icon: "🚪",
     category: "seguridad",
     status: "ready",
-    plans: [L, Y, Y],
+    plans: [Y, Y, Y],
     key: null,
+  },
+  {
+    i: 10,
+    icon: "📝",
+    category: "admin",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: null,
+  },
+  {
+    i: 16,
+    icon: "🛠️",
+    category: "admin",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: "mantenimientos",
+  },
+  {
+    i: 20,
+    icon: "🏪",
+    category: "economia",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: "aliados",
+  },
+  {
+    i: 21,
+    icon: "🤝",
+    category: "economia",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: "aliados",
   },
   {
     i: 22,
@@ -321,16 +150,24 @@ const CATALOG: ModuleMeta[] = [
     icon: "🎟️",
     category: "seguridad",
     status: "ready",
-    plans: [N, Y, Y],
+    plans: [Y, Y, Y],
     key: null,
   },
   {
-    i: 29,
-    icon: "🏛️",
-    category: "admin",
+    i: 25,
+    icon: "🏊",
+    category: "comunidad",
     status: "ready",
-    plans: [N, Y, Y],
-    key: null,
+    plans: [Y, Y, Y],
+    key: "social",
+  },
+  {
+    i: 27,
+    icon: "📮",
+    category: "comunicacion",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: "pqr",
   },
   {
     i: 30,
@@ -349,12 +186,28 @@ const CATALOG: ModuleMeta[] = [
     key: null,
   },
   {
+    i: 33,
+    icon: "💳",
+    category: "admin",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: "pagos",
+  },
+  {
     i: 36,
     icon: "🎁",
     category: "economia",
     status: "ready",
     plans: [Y, Y, Y],
     key: null,
+  },
+  {
+    i: 38,
+    icon: "🧑‍🔧",
+    category: "admin",
+    status: "ready",
+    plans: [Y, Y, Y],
+    key: "colaboradores",
   },
   // La administración crea la multa desde la gestión de residentes y el
   // residente la consulta y paga desde su zona VIP (`/api/resident-fines`).
@@ -367,37 +220,198 @@ const CATALOG: ModuleMeta[] = [
     key: null,
   },
 
-  // ── En desarrollo: sin plan asignado todavía ──────────────────────────
+  // ── Todos los planes, con tope que sube con el plan ──────────────────
+  // Renta vacacional: 2 / 5 / 15 publicaciones por residente.
   {
-    i: 24,
-    icon: "📹",
-    category: "seguridad",
-    status: "dev",
-    plans: [N, N, N],
-    key: null,
+    i: 3,
+    icon: "🏖️",
+    category: "economia",
+    status: "ready",
+    plans: [L, L, L],
+    key: "vacacional",
   },
   {
-    i: 28,
-    icon: "✍️",
+    i: 18,
+    icon: "🏨",
+    category: "economia",
+    status: "ready",
+    plans: [L, L, L],
+    key: "vacacional",
+  },
+  // Venta o arriendo: 0 / 1 / 2 gratis a la vez; las demás se pagan.
+  {
+    i: 4,
+    icon: "💰",
+    category: "economia",
+    status: "ready",
+    plans: [L, L, L],
+    key: "inmuebles",
+  },
+  // Familiares: 1 / 2 / 4 por propietario.
+  {
+    i: 6,
+    icon: "👥",
     category: "admin",
-    status: "dev",
-    plans: [N, N, N],
-    key: null,
+    status: "ready",
+    plans: [L, L, L],
+    key: "familiares",
   },
+  // Mensajes a todos: 10 / 18 / 30 envíos al mes.
   {
-    i: 37,
-    icon: "🔄",
-    category: "comunidad",
-    status: "dev",
-    plans: [N, N, N],
+    i: 7,
+    icon: "📢",
+    category: "comunicacion",
+    status: "ready",
+    plans: [L, L, L],
+    key: "comunicaciones",
+  },
+  // Noticias: 5 / 15 al mes; Platino sin límite.
+  {
+    i: 11,
+    icon: "📰",
+    category: "comunicacion",
+    status: "ready",
+    plans: [L, L, Y],
+    key: "noticias",
+  },
+  // Venta entre vecinos: por paquetes del vendedor.
+  {
+    i: 12,
+    icon: "🛒",
+    category: "economia",
+    status: "ready",
+    plans: [L, L, L],
     key: null,
   },
-  // El módulo `parking` del backend es solo el catálogo de cupos que se elige
-  // al publicar un inmueble; la gestión de celdas del conjunto no existe.
+  // Documentos: 5 / 15 / 30 al mes.
+  {
+    i: 15,
+    icon: "📂",
+    category: "admin",
+    status: "ready",
+    plans: [L, L, L],
+    key: "documentos",
+  },
+  // Lary: 5 / 70 / 210 consultas al mes.
+  {
+    i: 19,
+    icon: "🤖",
+    category: "ia",
+    status: "ready",
+    plans: [L, L, L],
+    key: "agente",
+  },
+  // Paz y salvo: 8 / 18 / 27 por unidad al mes.
+  {
+    i: 26,
+    icon: "🧾",
+    category: "admin",
+    status: "ready",
+    plans: [L, L, L],
+    key: "pazsalvos",
+  },
+  // Gastos: el Básico ve solo 90 días del historial de aprobaciones.
+  {
+    i: 32,
+    icon: "💵",
+    category: "admin",
+    status: "ready",
+    plans: [L, Y, Y],
+    key: "gastos",
+  },
+  // Celdas y visitantes en todos; el arriendo de celdas, desde Oro.
   {
     i: 40,
     icon: "🅿️",
     category: "seguridad",
+    status: "ready",
+    plans: [L, Y, Y],
+    key: "parqueaderos",
+  },
+
+  // ── Desde Oro (`PREMIUM_PLANS`) ──────────────────────────────────────
+  {
+    i: 13,
+    icon: "📊",
+    category: "admin",
+    status: "ready",
+    plans: [N, Y, Y],
+    key: "cartera",
+  },
+  {
+    i: 14,
+    icon: "🗣️",
+    category: "comunidad",
+    status: "ready",
+    plans: [N, Y, Y],
+    key: "foro",
+  },
+  {
+    i: 34,
+    icon: "🏬",
+    category: "economia",
+    status: "ready",
+    plans: [N, Y, Y],
+    key: "locales",
+  },
+  {
+    i: 35,
+    icon: "🔑",
+    category: "economia",
+    status: "ready",
+    plans: [N, Y, Y],
+    key: "locales",
+  },
+  {
+    i: 39,
+    icon: "🎫",
+    category: "admin",
+    status: "ready",
+    plans: [N, Y, Y],
+    key: "convenios",
+  },
+
+  // ── Solo Platino (`TOP_PLANS`) ───────────────────────────────────────
+  {
+    i: 17,
+    icon: "🗳️",
+    category: "admin",
+    status: "ready",
+    plans: [N, N, Y],
+    key: "asambleas",
+  },
+  {
+    i: 24,
+    icon: "📹",
+    category: "seguridad",
+    status: "ready",
+    plans: [N, N, Y],
+    key: "camaras",
+  },
+  // La firma de las actas del consejo.
+  {
+    i: 28,
+    icon: "✍️",
+    category: "admin",
+    status: "ready",
+    plans: [N, N, Y],
+    key: "consejo",
+  },
+  {
+    i: 29,
+    icon: "🏛️",
+    category: "admin",
+    status: "ready",
+    plans: [N, N, Y],
+    key: "consejo",
+  },
+
+  // ── En desarrollo ────────────────────────────────────────────────────
+  // `src/exchange` existe, pero su entidad está vacía.
+  {
+    i: 37,
+    icon: "🔄",
+    category: "comunidad",
     status: "dev",
     plans: [N, N, N],
     key: null,

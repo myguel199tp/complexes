@@ -40,8 +40,8 @@ export default function ModalSummary({
       <form onSubmit={handleSubmit} className="p-4 space-y-4">
         <Text size="sm" className="text-gray-600">
           Completa el siguiente formulario para que el anunciante pueda
-          contactarte, resolver tus dudas y continuar con el proceso de la
-          reserva.
+          contactarte, resolver tus dudas y coordinar una visita al
+          inmueble.
           <br />
           <strong>No realizaremos ningún cobro en este paso.</strong>
         </Text>

@@ -24,9 +24,6 @@ type BillingPeriod = "mensual" | "semestral" | "anual";
  * mercado basta con volver esto un selector alimentado por `useCountryOptions`. */
 const COUNTRY = "CO";
 
-/** Desde cuántos inmuebles se habilitan el plan básico y los periodos largos. */
-const LONG_BILLING_MIN_APARTMENTS = 101;
-
 const BILLING_OPTIONS: { value: BillingPeriod; label: string }[] = [
   { value: "mensual", label: "Mensual" },
   { value: "semestral", label: "Semestral" },
@@ -39,14 +36,17 @@ const PLAN_META: Record<PlanType, { pitch: string; highlight: boolean }> = {
       "Para el conjunto que quiere salir del Excel y del grupo de WhatsApp.",
     highlight: false,
   },
+  // Lo que cada plan suma sobre el anterior, según `planFeatures()` del
+  // backend: Oro abre cartera, grupos, foro y parqueaderos; Platino, asamblea,
+  // consejo, cámaras y WhatsApp.
   gold: {
     pitch:
-      "Suma asambleas con votación, mantenimientos y grupo familiar por unidad.",
+      "Suma cartera con cobro, chat de grupos, foro, tareas del personal y arriendo de parqueaderos.",
     highlight: true,
   },
   platinum: {
     pitch:
-      "Todo lo anterior más control de cartera, marketplace, locales y aliados.",
+      "Todo lo de Oro más asamblea con votación, consejo con actas, cámaras con placas y WhatsApp.",
     highlight: false,
   },
 };
@@ -203,6 +203,41 @@ export default function Payments() {
     setCouponCode("");
   };
 
+  /**
+   * Desde cuántas unidades hay semestral/anual y su descuento. Vienen del
+   * backend (los fija el ERP por país); antes estaban escritos aquí en 101 y
+   * bloqueaban periodos que el backend sí cobraba. Sin cotización aún no se
+   * bloquea nada: si el periodo no aplica, el backend lo avisa y se vuelve
+   * al mensual.
+   */
+  const limits = data?.limits;
+  const longTermMin = limits?.longTermMinApartments ?? 0;
+  const discountMin = limits?.billingDiscountMinApartments ?? 0;
+
+  useEffect(() => {
+    if (billing === "mensual" || !limits) return;
+    if (apartment >= limits.longTermMinApartments) return;
+
+    setBilling("mensual");
+    setBillingPeriod("mensual");
+    setSelectedPlan(null);
+  }, [apartment, billing, limits, setBillingPeriod]);
+
+  /** Reglas que le aplican a este número de unidades. */
+  const sizeNotes: string[] = [];
+
+  if (apartment > 0 && apartment < minApartments) {
+    sizeNotes.push(`Mínimo ${minApartments} inmuebles.`);
+  } else if (apartment > 0 && apartment < longTermMin) {
+    sizeNotes.push(
+      `Para menos de ${longTermMin} inmuebles solo está disponible el pago mensual.`,
+    );
+  } else if (apartment > 0 && apartment < discountMin) {
+    sizeNotes.push(
+      `Para menos de ${discountMin} inmuebles el semestral y el anual no tienen descuento.`,
+    );
+  }
+
   /** Promociones que el backend alcanzó a aplicar a esta cotización. */
   const campaigns = data?.campaigns ?? [];
 
@@ -295,8 +330,7 @@ export default function Payments() {
               {BILLING_OPTIONS.map((option) => {
                 const isActive = billing === option.value;
                 const isDisabled =
-                  option.value !== "mensual" &&
-                  apartment < LONG_BILLING_MIN_APARTMENTS;
+                  option.value !== "mensual" && apartment < longTermMin;
 
                 return (
                   <button
@@ -405,17 +439,14 @@ export default function Payments() {
           </div>
         )}
 
-        {apartment > 0 && apartment < LONG_BILLING_MIN_APARTMENTS && (
+        {sizeNotes.length > 0 && (
           <div className="mt-6 rounded-2xl border border-black/5 bg-white/60 px-4 py-3">
             <Text size="sm" className="text-gray-600">
-              • Mínimo {minApartments} inmuebles.
-              <br />• Para menos de {LONG_BILLING_MIN_APARTMENTS} inmuebles solo
-              está disponible el pago mensual.
-              <br />• No aplican descuentos por periodo.
-              <br />•{" "}
-              {data?.basicLicense
-                ? "El plan básico se paga una sola vez (inscripción) y no tiene mensualidad."
-                : `Hasta ${(data?.freeBasicMaxApartments ?? 350) - 1} unidades el plan básico es gratis.`}
+              {sizeNotes.map((note) => (
+                <span key={note} className="block">
+                  • {note}
+                </span>
+              ))}
             </Text>
           </div>
         )}
@@ -607,8 +638,8 @@ export default function Payments() {
 
                     {lifetimeLicense && (
                       <Text size="xs" className="mt-1 text-emerald-700">
-                        De por vida: lo pagas una vez, IVA incluido, y no
-                        vuelves a pagar mensualidad.
+                        Inscripción: la pagas una vez, IVA incluido, y no
+                        tiene mensualidad.
                       </Text>
                     )}
 

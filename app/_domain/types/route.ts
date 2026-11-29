@@ -76,6 +76,7 @@ type RoutePages = {
   myAllPqr: string;
   myAssistantKnowledge: string;
   myUsageCredits: string;
+  myAccounting: string;
   mydocuemnts: string;
   payComplexes: string;
   myforum: string;

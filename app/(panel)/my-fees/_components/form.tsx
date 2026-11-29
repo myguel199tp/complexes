@@ -377,7 +377,7 @@ export default function Form() {
                 regexType="number"
                 type="number"
                 placeholder="Días de aviso"
-                helpText="Avisar al residente X días antes del vencimiento"
+                helpText="Días antes del vencimiento para avisar por notificación y correo. Vacío = 5 días; 0 = no avisar"
                 sizeHelp="xs"
                 inputSize="sm"
                 rounded="md"

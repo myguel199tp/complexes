@@ -1,8 +1,13 @@
 import { boolean, InferType, mixed, object, string } from "yup";
 import { useForm as useFormHook } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  EMPTY_INVOICE,
+  InvoiceFormValues,
+  appendInvoice,
+} from "./accounting/invoice-fields";
 import { route } from "@/app/_domain/constants/routes";
 import { useConjuntoStore } from "@/app/(sets)/ensemble/components/use-store";
 import { useAlertStore } from "@/app/components/store/useAlertStore";
@@ -49,6 +54,10 @@ export default function useForm() {
   const router = useRouter();
   const idConjunto = useConjuntoStore((state) => state.conjuntoId);
 
+  // Datos de la factura (opcionales). Van aparte del formulario porque los
+  // llena también la lectura del XML.
+  const [invoice, setInvoice] = useState<InvoiceFormValues>(EMPTY_INVOICE);
+
   const methods = useFormHook<FormValues>({
     mode: "all",
     resolver: yupResolver(schema),
@@ -86,6 +95,7 @@ export default function useForm() {
       formData.append("file", dataform.file);
     }
     formData.append("conjuntoId", String(dataform.conjuntoId));
+    appendInvoice(formData, invoice);
 
     if (!dataform.pettyCash) {
       await mutation.mutateAsync(formData);
@@ -121,6 +131,8 @@ export default function useForm() {
     control,
     watch: methods.watch,
     formState: { errors },
+    invoice,
+    setInvoice,
     isSuccess: mutation.isSuccess || pettyCashMutation.isSuccess,
   };
 }

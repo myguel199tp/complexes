@@ -13,6 +13,7 @@ import { Text } from "complexes-next-components";
 import Form from "./form";
 import ApproverCard from "./approver-card";
 import PettyCashPanel from "./petty-cash-panel";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 export default function Bills() {
   const router = useRouter();
@@ -20,10 +21,23 @@ export default function Bills() {
   const [loading, setLoading] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
 
+  // La ruta cuelga de /my-bills, que el contador sí abre: registrar gastos y
+  // cambiar al aprobador no es suyo.
+  const { readOnly } = useFinanceAccess();
+
   const handleNavigate = () => {
     setLoading(true);
     router.push(route.myBills);
   };
+
+  if (readOnly) {
+    return (
+      <Text colVariant="on" size="sm" className="p-4">
+        Registrar gastos es de la administración del conjunto. Puedes
+        consultarlos, con sus facturas y la caja menor, en Gastos.
+      </Text>
+    );
+  }
 
   return (
     <div key={language}>

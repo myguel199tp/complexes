@@ -100,6 +100,8 @@ const route: RoutePages = {
   myAssistantKnowledge: "/my-assistant-knowledge",
   // Consumo de Lary y de WhatsApp del conjunto, y sus paquetes.
   myUsageCredits: "/my-usage-credits",
+  /** Exporte contable del mes, cierre de meses y plan de cuentas. */
+  myAccounting: "/my-accounting",
   mydocuemnts: "/my-documents",
   payComplexes: "/pay-complexes",
   myforum: "/my-all-foro",
@@ -247,6 +249,7 @@ const listPagePrivate: string[] = [
   route.mySales,
   route.myAssistantKnowledge,
   route.myUsageCredits,
+  route.myAccounting,
 ];
 
 export { listPagePublic, route, listPagePrivate };

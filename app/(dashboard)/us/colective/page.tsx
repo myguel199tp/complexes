@@ -5,6 +5,15 @@ import React from "react";
 import { useLanguage } from "@/app/hooks/useLanguage";
 import { FaShieldAlt, FaBell, FaChartLine } from "react-icons/fa";
 
+/**
+ * Cartera y morosidad por plan.
+ *
+ * Antes describía un "ecosistema preventivo" con alertas por riesgo y
+ * comparativos históricos que la plataforma no tiene, y decía "sin procesos
+ * legales" cuando Oro y Platino traen proceso jurídico de cobro. Lo de cada
+ * plan sale del backend: `planFeatures()` (cartera, jurídico, auditoría y
+ * convenios desde Oro) y `MONTHLY_COLLECTION_REMINDERS` (cobros por unidad).
+ */
 export default function Page() {
   const { language } = useLanguage();
   return (
@@ -14,17 +23,16 @@ export default function Page() {
         className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-800 to-cyan-600 px-8 py-10 shadow-xl text-white"
       >
         <div className="max-w-3xl space-y-4">
-          <Badge className="bg-white/20 text-white">
-            Ecosistema preventivo
-          </Badge>
+          <Badge className="bg-white/20 text-white">Cartera y morosidad</Badge>
 
           <Title size="md" font="bold">
-            Protección colectiva frente a la morosidad
+            Herramientas contra la morosidad
           </Title>
 
           <Text className="text-cyan-100">
-            Un enfoque institucional y comunitario para reducir la morosidad sin
-            cobros, sin confrontaciones y sin procesos legales.
+            La administración ve quién debe y gestiona el cobro desde la
+            plataforma. El dinero de las cuotas va directo a la cuenta del
+            conjunto.
           </Text>
         </div>
       </header>
@@ -32,38 +40,36 @@ export default function Page() {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-xl border bg-white p-6 shadow-sm space-y-3">
           <Text>
-            Globaliaph no realiza cobros de cartera ni garantiza pagos. Su rol
-            es preventivo, estructural y comunitario.
+            Globaliaph no cobra a nombre del conjunto ni asume su cartera: pone
+            las herramientas para que la administración lo haga.
           </Text>
 
           <Text className="text-gray-600">
-            El club crea reglas comunes, alertas tempranas y presión
-            institucional legítima para reducir la morosidad de forma
-            sostenible.
+            Cuánto de eso trae el conjunto depende de su plan.
           </Text>
         </div>
 
         <div className="rounded-xl bg-gray-50 p-6 shadow-sm space-y-4">
           <Title size="sm" font="bold">
-            Enfoque del ecosistema
+            Qué hace la plataforma
           </Title>
 
           <div className="space-y-3">
             <div className="flex gap-3 items-start">
-              <FaBell className="text-cyan-700 mt-1" />
-              <Text>Alertas tempranas sobre niveles de morosidad.</Text>
+              <FaChartLine className="text-cyan-700 mt-1" />
+              <Text>
+                Cuotas por unidad y estado de cuenta de cada propietario.
+              </Text>
             </div>
 
             <div className="flex gap-3 items-start">
-              <FaChartLine className="text-cyan-700 mt-1" />
-              <Text>Reportes comparativos y análisis preventivo.</Text>
+              <FaBell className="text-cyan-700 mt-1" />
+              <Text>Desde Oro, cobro a la unidad por correo y notificación.</Text>
             </div>
 
             <div className="flex gap-3 items-start">
               <FaShieldAlt className="text-cyan-700 mt-1" />
-              <Text>
-                Presión institucional basada en transparencia y participación.
-              </Text>
+              <Text>Paz y salvo solo para quien está al día con el conjunto.</Text>
             </div>
           </div>
         </div>
@@ -71,7 +77,7 @@ export default function Page() {
 
       <div className="space-y-4">
         <Title size="md" font="bold">
-          Planes del club
+          Por plan
         </Title>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -81,14 +87,14 @@ export default function Page() {
             </Title>
 
             <Text className="text-gray-600">
-              Visibilidad y comunicación esencial para iniciar un control
-              preventivo.
+              Lo esencial: saber qué se debe y registrar el pago.
             </Text>
 
             <ul className="space-y-2 text-sm">
-              <li>• Alertas generales de morosidad</li>
-              <li>• Reportes básicos</li>
-              <li>• Comunicados estándar</li>
+              <li>• Cuotas de administración por unidad</li>
+              <li>• Registro de pagos con comprobante</li>
+              <li>• Estado de cuenta del propietario</li>
+              <li>• Llamados de atención y multas</li>
             </ul>
           </div>
 
@@ -98,13 +104,15 @@ export default function Page() {
             </Title>
 
             <Text className="text-gray-700">
-              Mayor capacidad de análisis y comunicación institucional.
+              Suma la gestión de cartera y el cobro.
             </Text>
 
             <ul className="space-y-2 text-sm">
-              <li>• Alertas segmentadas por riesgo</li>
-              <li>• Comunicaciones reforzadas</li>
-              <li>• Comparativos históricos</li>
+              <li>• Cartera: quién debe, cuánto y desde cuándo</li>
+              <li>• Cobro a la unidad: 1 al mes por unidad</li>
+              <li>• Proceso jurídico de cobro</li>
+              <li>• Auditoría de las cuotas</li>
+              <li>• Convenios de recaudo bancario</li>
             </ul>
           </div>
 
@@ -118,13 +126,12 @@ export default function Page() {
             </Title>
 
             <Text className="text-gray-700">
-              Máximo nivel de prevención colectiva y control estratégico.
+              Todo lo de Oro, con más cobros al mes.
             </Text>
 
             <ul className="space-y-2 text-sm">
-              <li>• Alertas avanzadas y seguimiento continuo</li>
-              <li>• Reportes estratégicos y tendencias</li>
-              <li>• Integración con asambleas y documentos</li>
+              <li>• Todo lo de Oro</li>
+              <li>• Cobro a la unidad: 2 al mes por unidad</li>
             </ul>
           </div>
         </div>
@@ -132,8 +139,8 @@ export default function Page() {
 
       <div className="rounded-xl border bg-gray-100 p-6 space-y-2">
         <Text className="text-sm text-gray-700">
-          La reducción de la morosidad se logra mediante información oportuna,
-          estructura institucional y participación comunitaria.
+          Cada cobro le llega al propietario por correo y como notificación en
+          la app.
         </Text>
 
         <Text className="text-sm text-gray-700">

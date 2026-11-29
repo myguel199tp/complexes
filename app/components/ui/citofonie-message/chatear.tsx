@@ -47,6 +47,7 @@ import { ChatGroup } from "./services/response/groupResponse";
 import { BsCheck2 } from "react-icons/bs";
 import { fileUrl } from "@/app/helpers/fileUrl";
 import { Button, InputField } from "@/app/components/ui/form";
+import { useAlertStore } from "@/app/components/store/useAlertStore";
 
 /**
  * Estado de entrega de un mensaje, tal como lo devuelve el backend.
@@ -482,9 +483,36 @@ export default function Chatear({ onUnreadChange }: ChatearProps): JSX.Element {
       console.error("⚠️ connect_error:", err);
     });
 
-    socket.on("broadcastError", (payload: string) => {
-      console.error("🔴 broadcastError recibido:", payload);
-    });
+    // El "mensaje a todos" tiene cupo al mes por plan. Antes el error solo
+    // iba a la consola y el mensaje se quedaba pintado como enviado.
+    socket.on(
+      "broadcastError",
+      (payload: { message?: string } | string | undefined) => {
+        const reason =
+          typeof payload === "string"
+            ? payload
+            : payload?.message || "No se pudo enviar el mensaje a todos.";
+
+        useAlertStore.getState().showAlert(reason, "error");
+
+        // Se quita lo que se pintó de forma optimista y no salió.
+        setMessages((prev) => {
+          const room = `conjunto:${infoConjunto}`;
+          const roomMsgs = prev[room];
+          if (!roomMsgs?.length) return prev;
+
+          const lastTemp = [...roomMsgs]
+            .reverse()
+            .find((m) => String(m.tempId ?? "").startsWith("broadcast-temp-"));
+          if (!lastTemp) return prev;
+
+          return {
+            ...prev,
+            [room]: roomMsgs.filter((m) => m !== lastTemp),
+          };
+        });
+      },
+    );
 
     socket.on("joinedRoom", (data: string) => {
       console.log("🔔 joinedRoom evento (cliente):", data);

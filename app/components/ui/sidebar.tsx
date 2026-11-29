@@ -11,6 +11,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import {
   FaAdversal,
+  FaCalculator,
   FaCar,
   FaHandshake,
   FaNewspaper,
@@ -350,8 +351,48 @@ export default function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
           ]
         : [];
 
+    // El contador consulta las finanzas. No sale del catálogo del backend
+    // porque el catálogo es una fila por rol en la base de prod, y así no hay
+    // que sembrarle filas a cada conjunto.
+    const accountantItems: MenuItem[] =
+      userRole === "accountant"
+        ? [
+            {
+              id: "accountant-fees",
+              key: "accountant-fees",
+              label: "Cuotas y cartera",
+              icon: <MdPayments size={iconSize} />,
+              route: route.myfees,
+            },
+            {
+              id: "accountant-expenses",
+              key: "accountant-expenses",
+              label: "Gastos",
+              icon: <FaMoneyBills size={iconSize} />,
+              route: route.myBills,
+            },
+          ]
+        : [];
+
+    // Exporte del mes, cierre de meses y plan de cuentas: del contador y de
+    // la administración, que hace sus veces si el conjunto no tiene contador.
+    const accountingItem: MenuItem[] =
+      userRole === "accountant" || userRole === "employee"
+        ? [
+            {
+              id: "accounting",
+              key: "accounting",
+              label: "Contabilidad",
+              icon: <FaCalculator size={iconSize} />,
+              route: route.myAccounting,
+            },
+          ]
+        : [];
+
     return [
       ...catalogItems,
+      ...accountantItems,
+      ...accountingItem,
       ...approvalsItem,
       ...b2bApprovalsItem,
       ...convivenciaItem,

@@ -10,6 +10,7 @@ import { useMutationApproveAmount } from "./modal/aprovedMutation";
 import { useMutationRejectPayment } from "./modal/rejectMutation";
 import type { PendingVerificationFee } from "../services/verificationService";
 import { Button, InputField } from "@/app/components/ui/form";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 const currency = (value: number | string) => {
   const amount = Number(value);
@@ -43,6 +44,10 @@ const shortDate = (value?: string | null) =>
 export default function PendingVerificationPanel() {
   const { data = [], isLoading, error } = usePendingVerificationQuery();
   const queryClient = useQueryClient();
+
+  // El contador ve lo que llegó y abre el soporte; aprobar o rechazar el pago
+  // sigue siendo de la administración, que es quien mira el extracto.
+  const { canManage } = useFinanceAccess();
 
   const approveMutation = useMutationApproveAmount();
   const rejectMutation = useMutationRejectPayment();
@@ -144,7 +149,7 @@ export default function PendingVerificationPanel() {
     "Reportado",
     "Vence",
     "Soporte",
-    "Acciones",
+    ...(canManage ? ["Acciones"] : []),
   ];
 
   const busy = approveMutation.isPending || rejectMutation.isPending;
@@ -192,22 +197,26 @@ export default function PendingVerificationPanel() {
         "-"
       ),
 
-      <div key={`actions-${fee.id}`} className="flex gap-2">
-        <button
-          onClick={() => openApprove(fee)}
-          disabled={busy}
-          className="rounded bg-green-600 px-3 py-1 text-sm text-white disabled:opacity-50"
-        >
-          Aprobar
-        </button>
-        <button
-          onClick={() => setRejecting(fee)}
-          disabled={busy}
-          className="rounded bg-red-500 px-3 py-1 text-sm text-white disabled:opacity-50"
-        >
-          Rechazar
-        </button>
-      </div>,
+      ...(canManage
+        ? [
+            <div key={`actions-${fee.id}`} className="flex gap-2">
+              <button
+                onClick={() => openApprove(fee)}
+                disabled={busy}
+                className="rounded bg-green-600 px-3 py-1 text-sm text-white disabled:opacity-50"
+              >
+                Aprobar
+              </button>
+              <button
+                onClick={() => setRejecting(fee)}
+                disabled={busy}
+                className="rounded bg-red-500 px-3 py-1 text-sm text-white disabled:opacity-50"
+              >
+                Rechazar
+              </button>
+            </div>,
+          ]
+        : []),
     ];
   });
 
@@ -256,7 +265,7 @@ export default function PendingVerificationPanel() {
                 "8%",
                 "9%",
                 "13%",
-              ]}
+              ].slice(0, headers.length)}
             />
           )}
         </div>

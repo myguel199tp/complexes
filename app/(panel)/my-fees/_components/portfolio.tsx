@@ -18,6 +18,7 @@ import {
 import TransferToLegalModal from "./transfer-to-legal-modal";
 import type { PortfolioUnit } from "../services/portfolioService";
 import { Button, InputField, SelectField } from "@/app/components/ui/form";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 /*
   Las columnas dependen del ancho del contenedor y no del de la pantalla: en
@@ -87,6 +88,10 @@ export default function Portfolio({ embedded = false }: PortfolioProps) {
 
   const remindUnit = useRemindUnitMutation();
   const remindAll = useRemindPortfolioMutation();
+
+  // El contador ve y exporta la cartera; cobrar y trasladar a jurídico lo
+  // decide la administración.
+  const { canManage } = useFinanceAccess();
 
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkNote, setBulkNote] = useState("");
@@ -198,7 +203,7 @@ export default function Portfolio({ embedded = false }: PortfolioProps) {
     "Cuotas",
     "Por verificar",
     "Jurídica",
-    "Acciones",
+    ...(canManage ? ["Acciones"] : []),
   ];
 
   const rows = (data?.units ?? []).map((unit: PortfolioUnit) => [
@@ -256,6 +261,7 @@ export default function Portfolio({ embedded = false }: PortfolioProps) {
       "-"
     ),
 
+    ...(canManage ? [
     <div key={`actions-${unit.relationId}`} className="flex flex-wrap gap-1">
       {remindersLeft(unit) > 0 ? (
         <button
@@ -297,6 +303,7 @@ export default function Portfolio({ embedded = false }: PortfolioProps) {
         </button>
       )}
     </div>,
+    ] : []),
   ]);
 
   const cellClasses = rows.map(() =>
@@ -502,15 +509,17 @@ export default function Portfolio({ embedded = false }: PortfolioProps) {
           Exportar CSV
         </Button>
 
-        <Button
-          colVariant="primary"
-          rounded="md"
-          className="w-full sm:w-auto"
-          onClick={() => setBulkOpen(true)}
-          disabled={!data?.units.length}
-        >
-          Gestión de cobro
-        </Button>
+        {canManage && (
+          <Button
+            colVariant="primary"
+            rounded="md"
+            className="w-full sm:w-auto"
+            onClick={() => setBulkOpen(true)}
+            disabled={!data?.units.length}
+          >
+            Gestión de cobro
+          </Button>
+        )}
       </div>
 
       {/* TABLA */}
@@ -539,7 +548,7 @@ export default function Portfolio({ embedded = false }: PortfolioProps) {
               "10%",
               "9%",
               "12%",
-            ]}
+            ].slice(0, headers.length)}
           />
         )}
       </div>

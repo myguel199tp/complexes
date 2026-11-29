@@ -12,6 +12,7 @@ import {
 } from "../../services/collectionAgreementService";
 import CollectionAgreementForm from "./collection-agreement-form";
 import CollectionReferencesModal from "./collection-references-modal";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 const QUERY_KEY = "query_key_collection_agreements";
 
@@ -27,6 +28,10 @@ const QUERY_KEY = "query_key_collection_agreements";
 export default function CollectionAgreements() {
   const conjuntoId = useConjuntoStore((state) => state.conjuntoId) ?? "";
   const queryClient = useQueryClient();
+
+  // El contador ve los convenios y sus referencias; configurarlos es de la
+  // administración.
+  const { canManage } = useFinanceAccess();
 
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<CollectionAgreement | null>(null);
@@ -107,16 +112,18 @@ export default function CollectionAgreements() {
           </Text>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setEditing(null);
-            setShowForm((previous) => !previous);
-          }}
-          className="w-full shrink-0 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-700 sm:w-auto"
-        >
-          {showForm && !editing ? "Cancelar" : "Agregar convenio"}
-        </button>
+        {canManage && (
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(null);
+              setShowForm((previous) => !previous);
+            }}
+            className="w-full shrink-0 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-700 sm:w-auto"
+          >
+            {showForm && !editing ? "Cancelar" : "Agregar convenio"}
+          </button>
+        )}
       </div>
 
       {feedback && (
@@ -193,14 +200,16 @@ export default function CollectionAgreements() {
             </Text>
 
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                disabled={generate.isPending}
-                onClick={() => generate.mutate(agreement.id)}
-                className="rounded-md border px-3 py-1 text-xs font-semibold text-cyan-700 hover:bg-cyan-50 disabled:opacity-50"
-              >
-                Emitir referencias
-              </button>
+              {canManage && (
+                <button
+                  type="button"
+                  disabled={generate.isPending}
+                  onClick={() => generate.mutate(agreement.id)}
+                  className="rounded-md border px-3 py-1 text-xs font-semibold text-cyan-700 hover:bg-cyan-50 disabled:opacity-50"
+                >
+                  Emitir referencias
+                </button>
+              )}
 
               <button
                 type="button"
@@ -211,25 +220,29 @@ export default function CollectionAgreements() {
                 Ver referencias
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setShowForm(false);
-                  setEditing(agreement);
-                }}
-                className="rounded-md border px-3 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-100"
-              >
-                Editar
-              </button>
+              {canManage && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowForm(false);
+                      setEditing(agreement);
+                    }}
+                    className="rounded-md border px-3 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                  >
+                    Editar
+                  </button>
 
-              <button
-                type="button"
-                disabled={remove.isPending}
-                onClick={() => handleDelete(agreement)}
-                className="rounded-md border px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
-              >
-                Eliminar
-              </button>
+                  <button
+                    type="button"
+                    disabled={remove.isPending}
+                    onClick={() => handleDelete(agreement)}
+                    className="rounded-md border px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                  >
+                    Eliminar
+                  </button>
+                </>
+              )}
             </div>
           </div>
         ))}

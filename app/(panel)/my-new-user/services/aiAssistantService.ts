@@ -103,10 +103,11 @@ export const isPdfFile = (file: { type: string }) => file.type === "application/
  * extensión además del tipo: algunos navegadores en Windows no le ponen tipo
  * a un .xlsx.
  */
+// CSV también: es como muchos bancos entregan el extracto que Lary concilia.
 export const SHEET_ACCEPT =
-  ".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel";
+  ".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv";
 export const isSheetFile = (file: { name: string; type: string }) =>
-  /\.(xlsx|xls)$/i.test(file.name) ||
+  /\.(xlsx|xls|csv)$/i.test(file.name) ||
   SHEET_ACCEPT.split(",").includes(file.type);
 
 /** Topes del backend para el Excel del chat. */
@@ -134,20 +135,31 @@ export async function readSheet(file: File): Promise<SheetUpload> {
 
   let matrix: unknown[][];
   try {
-    const wb = read(await file.arrayBuffer(), { type: "array" });
+    // `raw` en la lectura: un CSV con "06/03/2026" queda como texto y no se
+    // vuelve fecha gringa (6 de junio). Y las fechas de Excel salen como
+    // AAAA-MM-DD, sin depender del formato con que se vean en la celda.
+    const wb = read(await file.arrayBuffer(), { type: "array", raw: true });
     const ws = wb.Sheets[wb.SheetNames[0]];
     matrix = utils.sheet_to_json<unknown[]>(ws, {
       header: 1,
       defval: "",
       raw: false,
+      dateNF: "yyyy-mm-dd",
       blankrows: false,
     });
   } catch {
-    throw new Error("No pude leer el Excel. Verifica que sea un .xlsx válido.");
+    throw new Error("No pude leer el archivo. Verifica que sea un Excel o un CSV válido.");
   }
 
   const text = (value: unknown) => String(value ?? "").trim();
-  const [head = [], ...body] = matrix;
+
+  // Los extractos del banco traen arriba el nombre del banco, la cuenta y el
+  // período, en filas de una o dos celdas: la cabecera es la primera fila con
+  // al menos tres celdas llenas. En las plantillas es la primera fila.
+  const headerAt = matrix
+    .slice(0, 30)
+    .findIndex((row) => (row ?? []).filter((cell) => text(cell)).length >= 3);
+  const [head = [], ...body] = headerAt > 0 ? matrix.slice(headerAt) : matrix;
   const headers = head.map(text).slice(0, SHEET_MAX_COLUMNS);
   const rows = body
     .map((row) => headers.map((_, i) => text(row?.[i])))

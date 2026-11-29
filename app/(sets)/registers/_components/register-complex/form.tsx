@@ -24,6 +24,7 @@ import { AlertFlag } from "@/app/components/alertFalg";
 import { useAlertStore } from "@/app/components/store/useAlertStore";
 import { validatePersonImage } from "@/app/helpers/faceDetection";
 import { Button, InputField, SelectField } from "@/app/components/ui/form";
+import { PERSON_NAME } from "../text-patterns";
 
 export default function FormComplex() {
   const [preview, setPreview] = useState<string | null>(null);
@@ -157,11 +158,18 @@ export default function FormComplex() {
                 sizeHelp="xs"
                 inputSize="md"
                 rounded="md"
-                regexType="letters"
+                regexType="custom"
+                customRegex={PERSON_NAME}
                 className="mt-2"
                 type="text"
                 {...register("name")}
-                tKeyError={t("nombreadminRequerido")}
+                // La clave traducida dice "requerido": solo vale para ese
+                // error; con un carácter no permitido se ve el de yup.
+                tKeyError={
+                  errors.name?.type === "required"
+                    ? t("nombreadminRequerido")
+                    : undefined
+                }
                 hasError={!!errors.name}
                 errorMessage={errors.name?.message}
               />
@@ -171,13 +179,18 @@ export default function FormComplex() {
                 placeholder="Apellido administrador(Representante)"
                 helpText="Apellido administrador(Representante)"
                 sizeHelp="xs"
-                regexType="letters"
+                regexType="custom"
+                customRegex={PERSON_NAME}
                 inputSize="md"
                 rounded="md"
                 className="mt-2"
                 type="text"
                 {...register("lastName")}
-                tKeyError={t("apellidoadminRequerido")}
+                tKeyError={
+                  errors.lastName?.type === "required"
+                    ? t("apellidoadminRequerido")
+                    : undefined
+                }
                 hasError={!!errors.lastName}
                 errorMessage={errors.lastName?.message}
               />

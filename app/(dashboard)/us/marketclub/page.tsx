@@ -178,10 +178,14 @@ export default function Page() {
             </Title>
           </div>
 
+          {/* Decía "incluido en el nivel Platino", pero la demanda agrupada
+              (`conjunto/b2b/demands`) no depende del plan: solo pide que
+              sea la administración. */}
           <Text className="text-gray-600">
-            El acceso al marketplace del club está incluido en el nivel Platino.
-            Los demás niveles pueden seguir contratando de forma individual a
-            través del directorio de empresas aliadas.
+            Conjuntos de todos los planes. La administración publica lo que
+            necesita o se suma a lo que ya pidieron otros conjuntos; aceptar
+            la condición negociada lo decide el consejo (Platino) o el
+            propietario que aprueba los gastos (Básico y Oro).
           </Text>
 
           <Link

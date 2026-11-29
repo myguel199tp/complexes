@@ -16,7 +16,7 @@ export default function Tables() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const result = await inmovableInfoService(storedUserId);
+        const result = await inmovableInfoService();
         setData(result);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Error desconocido");

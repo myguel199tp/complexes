@@ -133,333 +133,249 @@
   "_plans_features": "Características de cada plan",
   "plans_features": {
     "basic": {
-      "alianzas": {
-        "text": "Acceso a alianzas y convenios del club",
-        "tachado": "true"
-      },
-      "morosidad": {
-        "text": "Protección colectiva frente a morosidad",
-        "tachado": "true"
-      },
-      "marketplace": {
-        "text": "Acceso al Marketplace del club",
-        "tachado": "true"
-      },
-      "productos": {
-        "text": "Productos por marketplace ",
-        "tachado": "true"
-      },
-      "red": {
-        "text": "Participación en la red privada de conjuntos",
-        "tachado": "true"
-      },
-      "soporte": {
-        "text": "Soporte estándar de la plataforma",
-        "tachado": "false"
+      "citofonia": {
+        "text": "Citofonía virtual, visitantes y paquetes en portería"
       },
       "social": {
-        "text": "Control de accesos area social",
-        "tachado": "false"
-      },
-      "asambleas": {
-        "text": "Asamblea y votaciones",
-        "tachado": "true"
-      },
-      "balance": {
-        "text": "Información cartera (limitado sin graficos)",
-        "tachado": "false"
-      },
-      "citofonia": {
-        "text": "control de acceso y comunicación con residentes",
-        "tachado": "false"
-      },
-      "documentos": {
-        "text": "Subida de documentos (8 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "foro": {
-        "text": "Foro de resolución (3 foros por mes)",
-        "tachado": "false"
-      },
-      "agente": {
-        "text": "Agente virtual (1 preguntas por mes)",
-        "tachado": "false"
-      },
-      "locales": {
-        "text": "Registro de locales",
-        "tachado": "true"
-      },
-      "mantenimientos": {
-        "text": "Avisos de manenimiento",
-        "tachado": "true"
-      },
-      "comunciaciones": {
-        "text": "Comunicaciones masivas (10 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "cartelera": {
-        "text": "Cartelera digital (5 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "pazsalvos": {
-        "text": "Notificacion de paz y salvo",
-        "tachado": "false"
-      },
-      "pqr": {
-        "text": "Peticiones PQR",
-        "tachado": "false"
-      },
-      "colaboradores": {
-        "text": "Registro de colaboradores (5 registros)",
-        "tachado": "false"
-      },
-      "familiares": {
-        "text": "Registro de familiares para propietario",
-        "tachado": "true"
-      },
-      "gastos": {
-        "text": "Registro de gastos",
-        "tachado": "false"
-      },
-      "favoritos": {
-        "text": "Regsitro de favoritos (1 por mes)",
-        "tachado": "false"
-      },
-      "inmuebles": {
-        "text": "Inmuebel para venta o arriendo (1 por mes)",
-        "tachado": "false"
+        "text": "Reserva de zonas comunes"
       },
       "pagos": {
-        "text": "Registrar pagos",
-        "tachado": "false"
+        "text": "Cuotas de administración y registro de pagos"
       },
-      "registroExtermo": {
-        "text": "Registro externo vacacional",
-        "tachado": "false"
+      "noticias": {
+        "text": "Noticias en la cartelera digital (5 al mes)"
       },
-      "registroInterno": {
-        "text": "Registro interno vacacional",
-        "tachado": "false"
+      "agente": {
+        "text": "Lary, asistente con IA (5 consultas al mes)"
+      },
+      "pqr": {
+        "text": "Peticiones, quejas y reclamos (PQR)"
+      },
+      "documentos": {
+        "text": "Documentos del conjunto (5 al mes)"
+      },
+      "comunicaciones": {
+        "text": "Mensajes a todo el conjunto por chat (10 envíos al mes)"
+      },
+      "pazsalvos": {
+        "text": "Paz y salvo (8 por unidad al mes)"
+      },
+      "gastos": {
+        "text": "Registro de gastos (aprobaciones de los últimos 90 días)"
+      },
+      "mantenimientos": {
+        "text": "Avisos de mantenimiento"
+      },
+      "familiares": {
+        "text": "Familiares registrados (1 por propietario)"
+      },
+      "colaboradores": {
+        "text": "Personal del conjunto con horario y turnos"
+      },
+      "inmuebles": {
+        "text": "Venta o arriendo de inmuebles (cada publicación se paga)"
+      },
+      "vacacional": {
+        "text": "Renta vacacional (hasta 2 publicaciones por residente)"
+      },
+      "video": {
+        "text": "Video en publicaciones (se paga por publicación)"
+      },
+      "aliados": {
+        "text": "Aliados B2C y proveedores B2B"
+      },
+      "historial": {
+        "text": "Historial completo el primer año; después, sin el mantenimiento anual, los últimos 6 meses"
+      },
+      "soporte": {
+        "text": "Soporte estándar de la plataforma"
       }
     },
     "gold": {
-      "alianzas": {
-        "text": "Acceso a alianzas y convenios del club",
-        "tachado": "true"
-      },
-      "morosidad": {
-        "text": "Protección colectiva frente a morosidad",
-        "tachado": "true"
-      },
-      "marketplace": {
-        "text": "Acceso al Marketplace del club",
-        "tachado": "true"
-      },
-      "productos": {
-        "text": "Productos por marketplace ",
-        "tachado": "true"
-      },
-      "red": {
-        "text": "Participación en la red privada de conjuntos",
-        "tachado": "true"
-      },
-      "soporte": {
-        "text": "Soporte estándar de la plataforma",
-        "tachado": "false"
+      "citofonia": {
+        "text": "Citofonía virtual, visitantes y paquetes en portería"
       },
       "social": {
-        "text": "Control de accesos area social",
-        "tachado": "false"
-      },
-      "asambleas": {
-        "text": "Asamblea y votaciones",
-        "tachado": "false"
-      },
-      "balance": {
-        "text": "Información cartera",
-        "tachado": "false"
-      },
-      "citofonia": {
-        "text": "control de acceso y comunicación con residentes",
-        "tachado": "false"
-      },
-      "documentos": {
-        "text": "Subida de documentos (15 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "foro": {
-        "text": "Foro de resolución (6 foros por mes)",
-        "tachado": "false"
-      },
-      "agente": {
-        "text": "Agente virtual (15 preguntas por mes)",
-        "tachado": "false"
-      },
-      "locales": {
-        "text": "Registro de locales",
-        "tachado": "true"
-      },
-      "mantenimientos": {
-        "text": "Avisos de manenimiento",
-        "tachado": "false"
-      },
-      "comunciaciones": {
-        "text": "Comunicaciones masivas (18 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "cartelera": {
-        "text": "Cartelera digital (18 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "pazsalvos": {
-        "text": "Notificacion de paz y salvo",
-        "tachado": "false"
-      },
-      "pqr": {
-        "text": "Peticiones PQR",
-        "tachado": "false"
-      },
-      "colaboradores": {
-        "text": "Registro de colaboradores (5 registros)",
-        "tachado": "false"
-      },
-      "familiares": {
-        "text": "Registro de familiares para propietario",
-        "tachado": "false"
-      },
-      "gastos": {
-        "text": "Registro de gastos",
-        "tachado": "false"
-      },
-      "favoritos": {
-        "text": "Regsitro de favoritos (1 por mes)",
-        "tachado": "false"
-      },
-      "inmuebles": {
-        "text": "Inmuebel para venta o arriendo (1 por mes)",
-        "tachado": "false"
+        "text": "Reserva de zonas comunes"
       },
       "pagos": {
-        "text": "Registrar pagos",
-        "tachado": "false"
+        "text": "Cuotas de administración y registro de pagos"
       },
-      "registroExtermo": {
-        "text": "Registro externo vacacional",
-        "tachado": "false"
+      "noticias": {
+        "text": "Noticias en la cartelera digital (15 al mes)"
       },
-      "registroInterno": {
-        "text": "Registro interno vacacional",
-        "tachado": "false"
+      "agente": {
+        "text": "Lary, asistente con IA (70 consultas al mes)"
+      },
+      "pqr": {
+        "text": "Peticiones, quejas y reclamos (PQR)"
+      },
+      "documentos": {
+        "text": "Documentos del conjunto (15 al mes)"
+      },
+      "comunicaciones": {
+        "text": "Mensajes a todo el conjunto por chat (18 envíos al mes)"
+      },
+      "pazsalvos": {
+        "text": "Paz y salvo (18 por unidad al mes)"
+      },
+      "gastos": {
+        "text": "Registro de gastos con todo el historial de aprobaciones"
+      },
+      "mantenimientos": {
+        "text": "Avisos de mantenimiento"
+      },
+      "familiares": {
+        "text": "Familiares registrados (2 por propietario)"
+      },
+      "colaboradores": {
+        "text": "Personal del conjunto con horario y turnos"
+      },
+      "inmuebles": {
+        "text": "Venta o arriendo de inmuebles (1 publicación gratis a la vez; las demás se pagan)"
+      },
+      "vacacional": {
+        "text": "Renta vacacional (hasta 5 publicaciones por residente)"
+      },
+      "video": {
+        "text": "Video en publicaciones (se paga por publicación)"
+      },
+      "aliados": {
+        "text": "Aliados B2C y proveedores B2B"
+      },
+      "historial": {
+        "text": "Historial completo"
+      },
+      "publicidad": {
+        "text": "Menos publicidad: sin anuncios de pantalla completa"
+      },
+      "soporte": {
+        "text": "Soporte estándar de la plataforma"
+      },
+      "cartera": {
+        "text": "Cartera: quién debe y cobro a la unidad (1 al mes por unidad)"
+      },
+      "juridico": {
+        "text": "Proceso jurídico de cobro y auditoría de cuotas"
+      },
+      "chatGrupos": {
+        "text": "Chat de grupos del conjunto"
+      },
+      "foro": {
+        "text": "Foro de residentes con encuestas"
+      },
+      "tareas": {
+        "text": "Tablero de tareas para el personal"
+      },
+      "parqueaderos": {
+        "text": "Arriendo de parqueaderos"
+      },
+      "locales": {
+        "text": "Locales comerciales del conjunto"
+      },
+      "convenios": {
+        "text": "Convenios de recaudo bancario"
       }
     },
     "platinum": {
-      "alianzas": {
-        "text": "Acceso a alianzas y convenios del club",
-        "tachado": "false"
-      },
-      "morosidad": {
-        "text": "Protección colectiva frente a morosidad",
-        "tachado": "false"
-      },
-      "marketplace": {
-        "text": "Acceso al Marketplace del club",
-        "tachado": "false"
-      },
-      "productos": {
-        "text": "Productos por marketplace ",
-        "tachado": "false"
-      },
-      "red": {
-        "text": "Participación en la red privada de conjuntos",
-        "tachado": "false"
-      },
-      "soporte": {
-        "text": "Soporte prioritario de la plataforma",
-        "tachado": "false"
+      "citofonia": {
+        "text": "Citofonía virtual, visitantes y paquetes en portería"
       },
       "social": {
-        "text": "Control de accesos area social",
-        "tachado": "false"
-      },
-      "asambleas": {
-        "text": "Asamblea y votaciones",
-        "tachado": "false"
-      },
-      "balance": {
-        "text": "Información cartera",
-        "tachado": "false"
-      },
-      "citofonia": {
-        "text": "control de acceso y comunicación con residentes",
-        "tachado": "false"
-      },
-      "documentos": {
-        "text": "Subida de documentos (30 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "foro": {
-        "text": "Foro de resolución (12 foros por mes)",
-        "tachado": "false"
-      },
-      "agente": {
-        "text": "Agente virtual (25 preguntas por mes)",
-        "tachado": "false"
-      },
-      "locales": {
-        "text": "Registro de locales",
-        "tachado": "true"
-      },
-      "mantenimientos": {
-        "text": "Avisos de manenimiento",
-        "tachado": "false"
-      },
-      "comunciaciones": {
-        "text": "Comunicaciones masivas (30 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "cartelera": {
-        "text": "Cartelera digital (30 puplicaciones por mes)",
-        "tachado": "false"
-      },
-      "pazsalvos": {
-        "text": "Notificacion de paz y salvo",
-        "tachado": "false"
-      },
-      "pqr": {
-        "text": "Peticiones PQR",
-        "tachado": "false"
-      },
-      "colaboradores": {
-        "text": "Registro de colaboradores (5 registros)",
-        "tachado": "false"
-      },
-      "familiares": {
-        "text": "Registro de familiares para propietario",
-        "tachado": "false"
-      },
-      "gastos": {
-        "text": "Registro de gastos",
-        "tachado": "false"
-      },
-      "favoritos": {
-        "text": "Regsitro de favoritos (15 por mes)",
-        "tachado": "false"
-      },
-      "inmuebles": {
-        "text": "Inmuebel para venta o arriendo (8 por mes)",
-        "tachado": "false"
+        "text": "Reserva de zonas comunes"
       },
       "pagos": {
-        "text": "Registrar pagos",
-        "tachado": "false"
+        "text": "Cuotas de administración y registro de pagos"
       },
-      "registroExtermo": {
-        "text": "Registro externo vacacional",
-        "tachado": "false"
+      "noticias": {
+        "text": "Noticias en la cartelera digital, sin límite"
       },
-      "registroInterno": {
-        "text": "Registro interno vacacional",
-        "tachado": "false"
+      "agente": {
+        "text": "Lary, asistente con IA (210 consultas al mes)"
+      },
+      "pqr": {
+        "text": "Peticiones, quejas y reclamos (PQR)"
+      },
+      "documentos": {
+        "text": "Documentos del conjunto (30 al mes)"
+      },
+      "comunicaciones": {
+        "text": "Mensajes a todo el conjunto por chat (30 envíos al mes)"
+      },
+      "pazsalvos": {
+        "text": "Paz y salvo (27 por unidad al mes)"
+      },
+      "gastos": {
+        "text": "Registro de gastos con todo el historial de aprobaciones"
+      },
+      "mantenimientos": {
+        "text": "Avisos de mantenimiento"
+      },
+      "familiares": {
+        "text": "Familiares registrados (4 por propietario)"
+      },
+      "colaboradores": {
+        "text": "Personal del conjunto con horario y turnos"
+      },
+      "inmuebles": {
+        "text": "Venta o arriendo de inmuebles (2 publicaciones gratis a la vez; las demás se pagan)"
+      },
+      "vacacional": {
+        "text": "Renta vacacional (hasta 15 publicaciones por residente)"
+      },
+      "video": {
+        "text": "Video en publicaciones incluido"
+      },
+      "aliados": {
+        "text": "Aliados B2C y proveedores B2B"
+      },
+      "historial": {
+        "text": "Historial completo"
+      },
+      "publicidad": {
+        "text": "Publicidad mínima: solo en las secciones de compras"
+      },
+      "soporte": {
+        "text": "Soporte prioritario de la plataforma"
+      },
+      "cartera": {
+        "text": "Cartera: quién debe y cobro a la unidad (2 al mes por unidad)"
+      },
+      "juridico": {
+        "text": "Proceso jurídico de cobro y auditoría de cuotas"
+      },
+      "chatGrupos": {
+        "text": "Chat de grupos del conjunto"
+      },
+      "foro": {
+        "text": "Foro de residentes con encuestas"
+      },
+      "tareas": {
+        "text": "Tablero de tareas para el personal"
+      },
+      "parqueaderos": {
+        "text": "Arriendo de parqueaderos"
+      },
+      "locales": {
+        "text": "Locales comerciales del conjunto"
+      },
+      "convenios": {
+        "text": "Convenios de recaudo bancario"
+      },
+      "asambleas": {
+        "text": "Asamblea con asistencia, poderes y votaciones"
+      },
+      "consejo": {
+        "text": "Consejo: reuniones, actas con firma y convivencia"
+      },
+      "camaras": {
+        "text": "Cámaras, grabaciones y lectura de placas"
+      },
+      "whatsapp": {
+        "text": "Avisos por WhatsApp (1.000 al mes)"
+      },
+      "hogar": {
+        "text": "Hogar inteligente (Smart Life) desde la app y con Lary"
       }
     }
   },
@@ -681,12 +597,12 @@
     {
       "icon": "🏘️",
       "title": "Comunidad",
-      "text": "Actividades, foros y espacios digitales para que los vecinos participen, opinen y organicen iniciativas del conjunto."
+      "text": "Actividades, noticias y espacios digitales para que los vecinos participen y organicen iniciativas del conjunto; desde Oro, también foro."
     },
     {
       "icon": "🏖️",
       "title": "Alquiler vacacional",
-      "text": "Publica tu vivienda para estadías cortas o reserva una. Confirma o cancela reservas desde la app y el conjunto recibe un incentivo semestral."
+      "text": "Publica tu vivienda para estadías cortas o reserva una, y confirma o cancela las reservas desde la app."
     },
     {
       "icon": "💰",
@@ -696,12 +612,12 @@
     {
       "icon": "📞",
       "title": "Citofonía Virtual",
-      "text": "La portería te llama por WhatsApp para autorizar visitas, sin interfonos físicos. Atiendes desde el celular aunque no estés en casa."
+      "text": "La portería te avisa en la app para autorizar visitas, sin interfonos físicos: atiendes desde el celular aunque no estés en casa. En Platino, también por WhatsApp."
     },
     {
       "icon": "👥",
       "title": "Gestión de usuarios",
-      "text": "Registra hasta cuatro usuarios adicionales por vivienda —familiares o inquilinos—, cada uno con acceso según su rol."
+      "text": "Registra a tus familiares —1, 2 o 4 por propietario según el plan—, cada uno con acceso según su rol."
     },
     {
       "icon": "📢",
@@ -760,8 +676,8 @@
     },
     {
       "icon": "🏨",
-      "title": "Registro de alquileres externos",
-      "text": "Registra estadías de Airbnb, Booking u otras plataformas y crea accesos temporales para los huéspedes."
+      "title": "Renta vacacional fuera del conjunto",
+      "text": "Publica también para estadías cortas una propiedad que no está en el conjunto, como una finca o una casa de playa."
     },
     {
       "title": "Asistente con inteligencia artificial",
@@ -785,7 +701,7 @@
     },
     {
       "title": "Cámaras de seguridad",
-      "text": "Consulta las cámaras del conjunto desde la plataforma, junto con el resto de la operación de seguridad."
+      "text": "Consulta las cámaras del conjunto y sus grabaciones desde la plataforma, con lectura de placas a pedido."
     },
     {
       "title": "Reserva de zonas comunes",
@@ -801,7 +717,7 @@
     },
     {
       "title": "Firma digital",
-      "text": "Firma documentos, actas y contratos de forma electrónica, dejando constancia de quién firmó y cuándo."
+      "text": "Firma electrónica de las actas del consejo, con constancia de quién firmó y cuándo."
     },
     {
       "title": "Consejo de administración",
@@ -812,16 +728,16 @@
       "text": "Alertas de emergencia, plan de evacuación y protocolos a la mano de residentes y portería cuando cada segundo cuenta."
     },
     {
-      "title": "Contratos",
-      "text": "Centraliza los contratos del conjunto con sus fechas, responsables y vencimientos, para que ninguno se renueve por descuido."
+      "title": "Contratos de arrendamiento",
+      "text": "El propietario registra el contrato con su arrendatario —canon, fechas y póliza— y el arrendatario radica sus solicitudes sobre el inmueble."
     },
     {
-      "title": "Presupuesto y gastos",
-      "text": "Registra los gastos del conjunto y compáralos con el presupuesto aprobado, con reportes claros para la asamblea."
+      "title": "Gastos del conjunto",
+      "text": "Registra los gastos con su soporte y, si el conjunto tiene quién los apruebe, pasan por aprobación antes del pago."
     },
     {
-      "title": "Cuotas y pagos en línea",
-      "text": "Los propietarios consultan su cuota de administración y pagan en línea desde la plataforma, con registro automático del pago."
+      "title": "Cuotas y pagos",
+      "text": "Los propietarios consultan su cuota de administración y reportan su pago con el comprobante; la administración lo verifica."
     },
     {
       "title": "Locales comerciales",
@@ -841,15 +757,15 @@
     },
     {
       "title": "Empleados y turnos",
-      "text": "Administra el personal del conjunto: datos, turnos y vacaciones, con la información laboral centralizada."
+      "text": "Administra el personal del conjunto: datos, horario semanal, turnos extra y retiro, con la información laboral centralizada."
     },
     {
-      "title": "Convenios",
-      "text": "Acuerdos y beneficios negociados para los residentes del conjunto, visibles desde la plataforma."
+      "title": "Convenios de recaudo",
+      "text": "Convenios con bancos para recaudar las cuotas, con una referencia de pago por cada unidad."
     },
     {
       "title": "Parqueaderos",
-      "text": "Control de parqueaderos, asignación por unidad y gestión de cupos para visitantes."
+      "text": "Inventario de celdas por unidad y parqueadero de visitantes; desde Oro, arriendo de celdas a residentes y a externos."
     },
     {
       "title": "Multas y sanciones",

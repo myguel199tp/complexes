@@ -61,6 +61,16 @@ export type PricingErrorCode =
   | "MIN_APARTMENTS"
   | "MONTHLY_NOT_ALLOWED_UNDER_30";
 
+/** Desde cuántas unidades aplica cada regla. Los fija el ERP por país. */
+export interface PricingLimits {
+  /** Lo mínimo que se cotiza en línea. */
+  minApartments: number;
+  /** Desde aquí se puede pagar semestral o anual. */
+  longTermMinApartments: number;
+  /** Desde aquí el semestral y el anual tienen descuento. */
+  billingDiscountMinApartments: number;
+}
+
 export interface PricingResponse {
   plans: {
     basic: PricingPlanDetail;
@@ -68,6 +78,8 @@ export interface PricingResponse {
     platinum: PricingPlanDetail;
   } | null;
   error?: PricingErrorCode;
+  /** Mínimos del país. Llegan también con `plans: null`. */
+  limits?: PricingLimits;
   currency: string;
   locale: string;
   billingPeriod: string;

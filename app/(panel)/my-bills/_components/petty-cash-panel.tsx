@@ -39,12 +39,12 @@ type Movement = {
 /**
  * Caja menor: saldo, recargas y gastos. Quien aprueba los gastos ve además el
  * formulario para recargarla; la administración la usa desde el formulario
- * de gastos («Pagado con la caja menor»).
+ * de gastos («Pagado con la caja menor»). El contador (`viewer`) solo la mira.
  */
 export default function PettyCashPanel({
   audience,
 }: {
-  audience: "staff" | "approver";
+  audience: "staff" | "approver" | "viewer";
 }) {
   const { data, isLoading, error } = usePettyCashQuery();
   const assign = useAssignPettyCashMutation();
@@ -121,7 +121,9 @@ export default function PettyCashPanel({
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {audience === "approver"
                 ? "Lo que asignes aquí, la administración lo puede gastar y reportar sin pedirte aprobación."
-                : "Gastos pequeños que pagas y reportas sin pedir aprobación, mientras quepan en el saldo."}
+                : audience === "viewer"
+                  ? "Gastos pequeños que la administración paga y reporta sin pedir aprobación, mientras quepan en el saldo."
+                  : "Gastos pequeños que pagas y reportas sin pedir aprobación, mientras quepan en el saldo."}
             </p>
           </div>
         </div>

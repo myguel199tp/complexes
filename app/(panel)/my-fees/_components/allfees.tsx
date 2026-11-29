@@ -14,6 +14,7 @@ import BankAccountForm from "./bankUnit/bank-account-form";
 import { useConjuntoStore } from "@/app/(sets)/ensemble/components/use-store";
 import { useHasBankAccount } from "./useHasBankAccount";
 import { Text } from "complexes-next-components";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 
 export default function AllFees() {
   const router = useRouter();
@@ -25,6 +26,10 @@ export default function AllFees() {
   const conjuntoId = useConjuntoStore((state) => state.conjuntoId);
 
   const { data, isLoading } = useHasBankAccount();
+
+  // La ruta cuelga de /my-fees y el contador entra a /my-fees: llega aquí si
+  // escribe la dirección, pero crear cuotas no es suyo.
+  const { readOnly } = useFinanceAccess();
 
   // Con al menos una cuenta el módulo queda operativo; las cuentas adicionales
   // se agregan desde el desplegable "Cuenta de banco" de la tabla.
@@ -39,6 +44,15 @@ export default function AllFees() {
     return (
       <Text size="sm" colVariant="danger">
         No hay conjunto seleccionado
+      </Text>
+    );
+  }
+
+  if (readOnly) {
+    return (
+      <Text colVariant="on" size="sm" className="p-4">
+        Crear y editar cuotas es de la administración del conjunto. Puedes
+        consultarlas en Cuotas y cartera.
       </Text>
     );
   }

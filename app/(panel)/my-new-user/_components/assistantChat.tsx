@@ -159,7 +159,7 @@ const PDF_ONLY_TEXT = "Te adjunto un archivo";
  * Con un Excel adjunto el texto da igual: el backend propone la carga con el
  * mensaje que llegue. Este es solo lo que se ve en la burbuja.
  */
-const SHEET_ONLY_TEXT = "Te adjunto un Excel para cargar";
+const SHEET_ONLY_TEXT = "Te adjunto un archivo de Excel";
 
 function IconSend() {
   return (
@@ -834,7 +834,7 @@ export default function AssistantChat({
     }
 
     if (!ATTACHMENT_ACCEPT.split(",").includes(file.type)) {
-      setAttachError("Solo imágenes JPG, PNG o WEBP, un PDF o un Excel.");
+      setAttachError("Solo imágenes JPG, PNG o WEBP, un PDF, un Excel o un CSV.");
       return;
     }
 
@@ -1638,7 +1638,7 @@ export default function AssistantChat({
           type="button"
           onClick={() => fileRef.current?.click()}
           disabled={attaching}
-          title="Adjuntar una imagen, un PDF o un Excel de propietarios o celdas"
+          title="Adjuntar una imagen, un PDF, un Excel de propietarios o celdas, o el extracto del banco"
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all disabled:opacity-40 ${
             attachment
               ? "bg-cyan-500/20 text-cyan-300"

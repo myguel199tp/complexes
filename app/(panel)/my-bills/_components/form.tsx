@@ -15,10 +15,21 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { es } from "date-fns/locale";
 import { Button, InputField, SelectField, TextAreaField } from "@/app/components/ui/form";
 import { usePettyCashQuery } from "./use-petty-cash";
+import InvoiceFields, { hasInvoiceData } from "./accounting/invoice-fields";
 
 export default function Form() {
-  const { register, handleSubmit, control, setValue, watch, formState } =
-    useForm();
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    watch,
+    formState,
+    invoice,
+    setInvoice,
+  } = useForm();
+  const [showInvoice, setShowInvoice] = useState(false);
+  const amountValue = Number(watch("amount"));
   const { fileInputRef, preview, setPreview, handleIconClick } = useFormInfo();
   const { errors } = formState;
   const { data: pettyCash } = usePettyCashQuery();
@@ -214,6 +225,47 @@ export default function Form() {
                 />
               )}
             />
+            {/*
+              Lo que necesita el contador para causar el gasto. Opcional: si
+              todavía no hay factura, lo completa él o la administración
+              después desde la lista de gastos.
+            */}
+            <div className="rounded-xl border border-gray-200">
+              <button
+                type="button"
+                onClick={() => setShowInvoice((prev) => !prev)}
+                className="flex w-full items-center justify-between px-3 py-2 text-left text-sm font-semibold text-gray-700"
+              >
+                <span>
+                  Datos de la factura{" "}
+                  <span className="font-normal text-gray-500">
+                    (opcional, para contabilidad)
+                  </span>
+                  {hasInvoiceData(invoice) && !showInvoice && (
+                    <span className="ml-2 rounded-full bg-cyan-100 px-2 py-0.5 text-xs text-cyan-800">
+                      con datos
+                    </span>
+                  )}
+                </span>
+                <span aria-hidden>{showInvoice ? "▲" : "▼"}</span>
+              </button>
+              {showInvoice && (
+                <div className="border-t border-gray-200 p-3">
+                  <InvoiceFields
+                    values={invoice}
+                    onChange={setInvoice}
+                    amount={Number.isFinite(amountValue) ? amountValue : null}
+                    onTotalRead={(total) => {
+                      if (!watch("amount")) {
+                        setValue("amount", String(total), {
+                          shouldValidate: true,
+                        });
+                      }
+                    }}
+                  />
+                </div>
+              )}
+            </div>
             <div className="flex flex-col space-y-1">
               <label className="text-sm font-medium text-gray-700">
                 Observaciones

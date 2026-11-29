@@ -19,6 +19,7 @@ import { AlertFlag } from "@/app/components/alertFalg";
 import { useLanguage } from "@/app/hooks/useLanguage";
 import { useAlertStore } from "@/app/components/store/useAlertStore";
 import { Button, InputField, SelectField } from "@/app/components/ui/form";
+import { NEIGHBORHOOD, PLACE_NAME } from "../text-patterns";
 
 export default function FormConjunto() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -117,14 +118,21 @@ export default function FormConjunto() {
                 sizeHelp="xs"
                 inputSize="md"
                 rounded="md"
-                regexType="alphanumeric"
+                regexType="custom"
+                customRegex={PLACE_NAME}
                 type="text"
                 {...register("name")}
                 onChange={(e) => {
                   setValue("name", e.target.value, { shouldValidate: true });
                   setNameConjunto(e.target.value);
                 }}
-                tKeyError={t("nombreunidadRequerido")}
+                // La clave traducida dice "requerido": solo vale para ese
+                // error; con un carácter no permitido se ve el de yup.
+                tKeyError={
+                  errors.name?.type === "required"
+                    ? t("nombreunidadRequerido")
+                    : undefined
+                }
                 hasError={!!errors.name}
                 errorMessage={errors.name?.message}
               />
@@ -240,7 +248,8 @@ export default function FormConjunto() {
               placeholder="Barrio o sector"
               helpText="Barrio o sector"
               sizeHelp="xs"
-              regexType="alphanumeric"
+              regexType="custom"
+              customRegex={NEIGHBORHOOD}
               inputSize="md"
               rounded="md"
               className="mt-2"
@@ -252,7 +261,11 @@ export default function FormConjunto() {
                 });
                 setNeigBoorConjunto(e.target.value);
               }}
-              tKeyError={t("sectorRequerido")}
+              tKeyError={
+                errors.neighborhood?.type === "required"
+                  ? t("sectorRequerido")
+                  : undefined
+              }
               hasError={!!errors.neighborhood}
               errorMessage={errors.neighborhood?.message}
             />

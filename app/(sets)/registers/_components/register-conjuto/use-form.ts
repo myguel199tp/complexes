@@ -11,6 +11,7 @@ import {
 } from "@/app/helpers/longitud-telefono";
 import { useSearchParams } from "next/navigation";
 import { findCountry } from "@/app/helpers/countryCity";
+import { NEIGHBORHOOD, PLACE_NAME } from "../text-patterns";
 
 /**
  * El selector de país usa como value el `ids` numérico (ej. 200 = Colombia),
@@ -46,8 +47,12 @@ export default function useForm() {
 
   const schema: ObjectSchema<RegisterConjuntoRequest> = object({
     name: string()
+      .trim()
       .required("Nombre es requerido")
-      .matches(/^[A-Za-z0-9 ]+$/, "Solo se permiten letras"),
+      .matches(
+        PLACE_NAME,
+        "Usa letras, números y signos como . , - & ( ) #",
+      ),
 
     nit: string()
       .required("NIT es requerido")
@@ -65,8 +70,9 @@ export default function useForm() {
     city: string().required("Ciudad es requerida"),
 
     neighborhood: string()
+      .trim()
       .required("Barrio o sector es requerido")
-      .matches(/^[A-Za-z0-9 ]+$/, "Solo se permiten letras y numeros"),
+      .matches(NEIGHBORHOOD, "Usa letras, números y signos como . , - #"),
 
     typeProperty: array()
       .of(string().required())

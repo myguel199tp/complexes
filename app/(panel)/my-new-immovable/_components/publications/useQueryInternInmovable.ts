@@ -7,7 +7,7 @@ export default function useQueryInternInmovable() {
   const storedUserId = useConjuntoStore((state) => state.userId);
   return useQuery({
     queryKey: [QUERY_INTERN_INMMOVABLE],
-    queryFn: () => InmovableInfoService(storedUserId),
+    queryFn: () => InmovableInfoService(),
     enabled: !!storedUserId,
     staleTime: 1000 * 5,
   });

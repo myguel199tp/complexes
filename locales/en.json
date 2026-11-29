@@ -133,58 +133,249 @@
   "_plans_features": "Features of each plan",
   "plans_features": {
     "basic": {
-      "alianzas": {
-        "text": "Access to club alliances and agreements",
-        "tachado": "true"
+      "citofonia": {
+        "text": "Virtual intercom, visitors and parcels at the gate"
       },
-      "morosidad": {
-        "text": "Collective protection against delinquency"
+      "social": {
+        "text": "Common area bookings"
       },
-      "marketplace": {
-        "text": "Access to the club marketplace",
-        "tachado": "true"
+      "pagos": {
+        "text": "Administration fees and payment records"
       },
-      "red": {
-        "text": "Participation in the private network of communities",
-        "tachado": "false"
+      "noticias": {
+        "text": "News on the digital board (5 per month)"
+      },
+      "agente": {
+        "text": "Lary, AI assistant (5 queries per month)"
+      },
+      "pqr": {
+        "text": "Requests, complaints and claims (PQR)"
+      },
+      "documentos": {
+        "text": "Community documents (5 per month)"
+      },
+      "comunicaciones": {
+        "text": "Chat messages to the whole community (10 sends per month)"
+      },
+      "pazsalvos": {
+        "text": "Clearance certificates (8 per unit per month)"
+      },
+      "gastos": {
+        "text": "Expense records (approvals from the last 90 days)"
+      },
+      "mantenimientos": {
+        "text": "Maintenance notices"
+      },
+      "familiares": {
+        "text": "Registered family members (1 per owner)"
+      },
+      "colaboradores": {
+        "text": "Community staff with schedules and shifts"
+      },
+      "inmuebles": {
+        "text": "Property sale or rental listings (each listing is paid)"
+      },
+      "vacacional": {
+        "text": "Vacation rental (up to 2 listings per resident)"
+      },
+      "video": {
+        "text": "Video in listings (paid per listing)"
+      },
+      "aliados": {
+        "text": "B2C partners and B2B suppliers"
+      },
+      "historial": {
+        "text": "Full history the first year; after that, without the annual maintenance, the last 6 months"
       },
       "soporte": {
-        "text": "Standard platform support",
-        "tachado": "false"
+        "text": "Standard platform support"
       }
     },
     "gold": {
-      "alianzas": {
-        "text": "Access to club alliances and agreements"
+      "citofonia": {
+        "text": "Virtual intercom, visitors and parcels at the gate"
       },
-      "morosidad": {
-        "text": "Basic protection against delinquency"
+      "social": {
+        "text": "Common area bookings"
       },
-      "marketplace": {
-        "text": "Access to the club marketplace"
+      "pagos": {
+        "text": "Administration fees and payment records"
       },
-      "red": {
-        "text": "Active participation in the private network of communities"
+      "noticias": {
+        "text": "News on the digital board (15 per month)"
+      },
+      "agente": {
+        "text": "Lary, AI assistant (70 queries per month)"
+      },
+      "pqr": {
+        "text": "Requests, complaints and claims (PQR)"
+      },
+      "documentos": {
+        "text": "Community documents (15 per month)"
+      },
+      "comunicaciones": {
+        "text": "Chat messages to the whole community (18 sends per month)"
+      },
+      "pazsalvos": {
+        "text": "Clearance certificates (18 per unit per month)"
+      },
+      "gastos": {
+        "text": "Expense records with the full approval history"
+      },
+      "mantenimientos": {
+        "text": "Maintenance notices"
+      },
+      "familiares": {
+        "text": "Registered family members (2 per owner)"
+      },
+      "colaboradores": {
+        "text": "Community staff with schedules and shifts"
+      },
+      "inmuebles": {
+        "text": "Property sale or rental listings (1 free listing at a time; the rest are paid)"
+      },
+      "vacacional": {
+        "text": "Vacation rental (up to 5 listings per resident)"
+      },
+      "video": {
+        "text": "Video in listings (paid per listing)"
+      },
+      "aliados": {
+        "text": "B2C partners and B2B suppliers"
+      },
+      "historial": {
+        "text": "Full history"
+      },
+      "publicidad": {
+        "text": "Fewer ads: no full-screen ads"
       },
       "soporte": {
-        "text": "Priority support"
+        "text": "Standard platform support"
+      },
+      "cartera": {
+        "text": "Receivables: who owes and collection notices to the unit (1 per unit per month)"
+      },
+      "juridico": {
+        "text": "Legal collection process and fee audit"
+      },
+      "chatGrupos": {
+        "text": "Community group chats"
+      },
+      "foro": {
+        "text": "Resident forum with polls"
+      },
+      "tareas": {
+        "text": "Task board for staff"
+      },
+      "parqueaderos": {
+        "text": "Parking space rentals"
+      },
+      "locales": {
+        "text": "Commercial units of the community"
+      },
+      "convenios": {
+        "text": "Bank collection agreements"
       }
     },
     "platinum": {
-      "alianzas": {
-        "text": "Preferred access to club alliances and agreements"
+      "citofonia": {
+        "text": "Virtual intercom, visitors and parcels at the gate"
       },
-      "morosidad": {
-        "text": "Advanced protection against delinquency"
+      "social": {
+        "text": "Common area bookings"
       },
-      "marketplace": {
-        "text": "Preferred access to the club marketplace"
+      "pagos": {
+        "text": "Administration fees and payment records"
       },
-      "red": {
-        "text": "Strategic participation in the private network of communities"
+      "noticias": {
+        "text": "News on the digital board, unlimited"
+      },
+      "agente": {
+        "text": "Lary, AI assistant (210 queries per month)"
+      },
+      "pqr": {
+        "text": "Requests, complaints and claims (PQR)"
+      },
+      "documentos": {
+        "text": "Community documents (30 per month)"
+      },
+      "comunicaciones": {
+        "text": "Chat messages to the whole community (30 sends per month)"
+      },
+      "pazsalvos": {
+        "text": "Clearance certificates (27 per unit per month)"
+      },
+      "gastos": {
+        "text": "Expense records with the full approval history"
+      },
+      "mantenimientos": {
+        "text": "Maintenance notices"
+      },
+      "familiares": {
+        "text": "Registered family members (4 per owner)"
+      },
+      "colaboradores": {
+        "text": "Community staff with schedules and shifts"
+      },
+      "inmuebles": {
+        "text": "Property sale or rental listings (2 free listings at a time; the rest are paid)"
+      },
+      "vacacional": {
+        "text": "Vacation rental (up to 15 listings per resident)"
+      },
+      "video": {
+        "text": "Video in listings included"
+      },
+      "aliados": {
+        "text": "B2C partners and B2B suppliers"
+      },
+      "historial": {
+        "text": "Full history"
+      },
+      "publicidad": {
+        "text": "Minimal ads: only in shopping sections"
       },
       "soporte": {
-        "text": "Premium priority support"
+        "text": "Priority platform support"
+      },
+      "cartera": {
+        "text": "Receivables: who owes and collection notices to the unit (2 per unit per month)"
+      },
+      "juridico": {
+        "text": "Legal collection process and fee audit"
+      },
+      "chatGrupos": {
+        "text": "Community group chats"
+      },
+      "foro": {
+        "text": "Resident forum with polls"
+      },
+      "tareas": {
+        "text": "Task board for staff"
+      },
+      "parqueaderos": {
+        "text": "Parking space rentals"
+      },
+      "locales": {
+        "text": "Commercial units of the community"
+      },
+      "convenios": {
+        "text": "Bank collection agreements"
+      },
+      "asambleas": {
+        "text": "Assembly with attendance, proxies and voting"
+      },
+      "consejo": {
+        "text": "Board: meetings, signed minutes and coexistence cases"
+      },
+      "camaras": {
+        "text": "Cameras, recordings and license plate reading"
+      },
+      "whatsapp": {
+        "text": "WhatsApp notifications (1,000 per month)"
+      },
+      "hogar": {
+        "text": "Smart home (Smart Life) from the app and with Lary"
       }
     }
   },
@@ -402,12 +593,12 @@
     {
       "icon": "🏘️",
       "title": "Community",
-      "text": "Activities, forums and digital spaces where neighbors take part, share opinions and organize community initiatives."
+      "text": "Activities, news and digital spaces for neighbors to take part and organize community initiatives; from Gold, a forum too."
     },
     {
       "icon": "🏖️",
       "title": "Vacation rental",
-      "text": "List your home for short stays or book one. Confirm or cancel bookings from the app, and the community earns a semi-annual incentive."
+      "text": "List your home for short stays or book one, and confirm or cancel bookings from the app."
     },
     {
       "icon": "💰",
@@ -417,12 +608,12 @@
     {
       "icon": "📞",
       "title": "Virtual Intercom",
-      "text": "The front desk calls you on WhatsApp to approve visitors, with no physical intercoms. Answer from your phone even when you're away."
+      "text": "The gate notifies you in the app to authorize visits, with no physical intercoms: you answer from your phone even when you're away. On Platinum, also via WhatsApp."
     },
     {
       "icon": "👥",
       "title": "User management",
-      "text": "Register up to four additional users per unit (family members or tenants), each with access based on their role."
+      "text": "Register your family members —1, 2 or 4 per owner depending on the plan—, each with access according to their role."
     },
     {
       "icon": "📢",
@@ -478,8 +669,8 @@
       "text": "Virtual assemblies with votes, polls and results shown in charts, with no video calls needed."
     },
     {
-      "title": "External rental registry",
-      "text": "Register stays from Airbnb, Booking or other platforms and create temporary access for guests."
+      "title": "Vacation rental outside the community",
+      "text": "Also list for short stays a property that isn't in the community, such as a country house or a beach house."
     },
     {
       "title": "AI assistant",
@@ -503,7 +694,7 @@
     },
     {
       "title": "Security cameras",
-      "text": "Check the community cameras from the platform, alongside the rest of the security operation."
+      "text": "View the community's cameras and their recordings from the platform, with on-demand license plate reading."
     },
     {
       "title": "Common area booking",
@@ -519,7 +710,7 @@
     },
     {
       "title": "Digital signature",
-      "text": "Sign documents, minutes and contracts electronically, with a record of who signed and when."
+      "text": "Electronic signature of board minutes, recording who signed and when."
     },
     {
       "title": "Board of directors",
@@ -530,16 +721,16 @@
       "text": "Emergency alerts, evacuation plan and protocols at hand for residents and front desk when every second counts."
     },
     {
-      "title": "Contracts",
-      "text": "Centralize the community's contracts with their dates, owners and expiry, so none is renewed by oversight."
+      "title": "Lease contracts",
+      "text": "The owner registers the contract with their tenant —rent, dates and insurance policy— and the tenant files requests about the property."
     },
     {
-      "title": "Budget and expenses",
-      "text": "Record the community's expenses and compare them against the approved budget, with clear reports for the assembly."
+      "title": "Community expenses",
+      "text": "Record expenses with their receipts and, if the community has an approver, they go through approval before payment."
     },
     {
-      "title": "Fees and online payments",
-      "text": "Owners check their management fee and pay online from the platform, with the payment recorded automatically."
+      "title": "Fees and payments",
+      "text": "Owners check their administration fee and report their payment with the receipt; the administration verifies it."
     },
     {
       "title": "Commercial units",
@@ -559,15 +750,15 @@
     },
     {
       "title": "Staff and shifts",
-      "text": "Manage the community's staff: records, shifts and holidays, with employment information centralized."
+      "text": "Manage the community's staff: details, weekly schedule, extra shifts and offboarding, with employment information in one place."
     },
     {
-      "title": "Agreements",
-      "text": "Deals and benefits negotiated for the community's residents, visible from the platform."
+      "title": "Collection agreements",
+      "text": "Agreements with banks to collect fees, with a payment reference for each unit."
     },
     {
       "title": "Parking",
-      "text": "Parking control, assignment per unit and visitor spot management."
+      "text": "Inventory of parking spaces per unit and visitor parking; from Gold, renting spaces to residents and outsiders."
     },
     {
       "title": "Fines and penalties",

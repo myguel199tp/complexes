@@ -19,37 +19,43 @@ export default function Page() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
             <Title size="sm" font="bold" className="text-white">
-              Participación e incentivos del club
+              Lo que el plan cambia para los residentes
             </Title>
             <Text className="text-cyan-100 mt-2 max-w-xl">
-              Gestiona tu conjunto de forma más eficiente y participa en un
-              modelo de beneficios dentro de una red colaborativa.
+              Renta vacacional, publicidad y aliados: qué recibe cada residente
+              según el plan de su conjunto.
             </Text>
           </div>
         </div>
       </header>
 
+      {/* Antes prometía un "beneficio base del club" pagado al conjunto
+          "incluso en periodos sin reservas" y beneficios "según el nivel de
+          uso". Nada de eso existe en el backend: lo que el plan sí cambia es
+          la comisión de la renta vacacional (`vacation-commission.ts`), los
+          cupos de publicación y la publicidad (`ad-policy.ts`). */}
       <section className="grid md:grid-cols-3 gap-6">
         <div className="md:col-span-2 bg-white rounded-2xl p-8 shadow-lg">
           <Text className="text-gray-800 leading-relaxed">
-            El club permite a los conjuntos residenciales acceder a un modelo de
-            beneficios económicos asociado al uso activo de la plataforma,
-            especialmente en la gestión de alquileres temporales.
+            El residente que publica su vivienda para estadías cortas paga una
+            comisión por cada reserva. Esa comisión baja cuanto más alto es el
+            plan pagado del conjunto donde está el inmueble.
           </Text>
 
           <Text className="text-gray-600 mt-4">
-            A mayor uso del sistema y participación dentro del ecosistema,
-            mayores oportunidades de acceder a beneficios adicionales.
+            El plan también define cuántas publicaciones puede tener cada
+            residente y cuánta publicidad de comercios ve en la app.
           </Text>
         </div>
 
         <div className="bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl p-8 shadow-inner">
           <Title size="xs" font="bold">
-            Enfoque del club
+            En todos los planes
           </Title>
           <Text className="mt-3 text-gray-700">
-            Construir una red donde los conjuntos participan, colaboran y se
-            fortalecen juntos dentro del ecosistema globaliaph.
+            Aliados B2C que venden a las familias y proveedores B2B para la
+            copropiedad, con contratación directa entre el conjunto y el
+            proveedor.
           </Text>
         </div>
       </section>
@@ -57,60 +63,40 @@ export default function Page() {
       <section className="grid md:grid-cols-2 gap-6">
         <Card title="Herramientas para el conjunto">
           <ul className="space-y-3">
-            <ListItem text="Gestión organizada de reservas temporales y control de ocupación." />
-            <ListItem text="Control de accesos de visitantes con trazabilidad y seguridad." />
-            <ListItem text="Apoyo a la convivencia y cumplimiento de normas internas." />
+            <ListItem text="Reservas de renta vacacional que el anfitrión confirma o cancela desde la app." />
+            <ListItem text="Control de accesos de visitantes con registro de quién entró y cuándo." />
+            <ListItem text="Llamados de atención y multas por incumplir el reglamento." />
           </ul>
         </Card>
 
-        <Card title="Modelo de beneficios">
+        <Card title="Quién paga la comisión">
           <Text>
-            El modelo contempla beneficios comunitarios base y beneficios
-            adicionales que varían según el plan activo y el nivel de uso de la
-            plataforma dentro del ecosistema.
+            La paga el anfitrión sobre cada reserva, no el conjunto. Se calcula
+            con el plan pagado del conjunto donde está el inmueble.
           </Text>
         </Card>
-      </section>
-
-      <section className="relative rounded-2xl p-8 shadow-lg overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-100 to-blue-100" />
-        <div className="relative z-10">
-          <Title size="sm" font="bold">
-            Beneficio base del club
-          </Title>
-
-          <Text className="mt-4">
-            Los conjuntos con uso continuo de la plataforma pueden acceder a un
-            beneficio base otorgado directamente por el club, incluso en
-            periodos sin reservas.
-          </Text>
-
-          <Text className="mt-2 text-gray-700">
-            Este beneficio es asumido por el club y no afecta los ingresos del
-            anfitrión ni del conjunto.
-          </Text>
-        </div>
       </section>
 
       <section className="bg-white rounded-2xl p-8 shadow-xl space-y-6">
         <Title size="sm" font="bold">
-          Beneficios adicionales por nivel de plan
+          Por plan
         </Title>
 
         <div className="grid md:grid-cols-3 gap-6">
           <PlanCard title="🩵 Plan Básico" color="cyan">
-            Acceso a beneficios iniciales dentro del ecosistema según uso de la
-            plataforma.
+            Comisión de renta vacacional del 15 %. Hasta 2 publicaciones
+            vacacionales por residente. Publicidad de comercios en todos los
+            formatos.
           </PlanCard>
 
           <PlanCard title="🟡 Plan Oro" color="yellow">
-            Mayor participación y acceso a beneficios ampliados según nivel de
-            actividad y permanencia.
+            Comisión del 12 %. Hasta 5 publicaciones vacacionales por
+            residente. Sin anuncios de pantalla completa.
           </PlanCard>
 
           <PlanCard title="💎 Plan Platino" color="purple">
-            Nivel superior con condiciones preferenciales y mayor alcance dentro
-            del modelo del club.
+            Comisión del 10 %. Hasta 15 publicaciones vacacionales por
+            residente. Publicidad mínima, solo en las secciones de compras.
           </PlanCard>
         </div>
       </section>
@@ -120,19 +106,11 @@ export default function Page() {
           Condiciones generales
         </Title>
 
-        <Text>
-          La asignación de beneficios depende del plan activo, el nivel de uso
-          de la plataforma y las políticas vigentes del club.
-        </Text>
+        <Text>Porcentajes vigentes para Colombia.</Text>
 
         <Text>
-          En cambios de plan, los beneficios se ajustan proporcionalmente al
-          tiempo de permanencia.
-        </Text>
-
-        <Text>
-          El club puede actualizar el modelo, garantizando siempre transparencia
-          y comunicación oportuna.
+          Una degustación de plan no cambia la comisión: cuenta el plan que el
+          conjunto paga.
         </Text>
       </section>
     </section>

@@ -103,6 +103,9 @@ export const roleRoutes: Record<UserRole, readonly string[]> = {
     route.myAssistantKnowledge,
     // Compra paquetes de consultas de Lary y de mensajes de WhatsApp.
     route.myUsageCredits,
+    // Exporte contable, cierre de meses y plan de cuentas. Si el conjunto no
+    // tiene contador, la administración hace sus veces.
+    route.myAccounting,
   ],
 
   [UserRole.TENANT]: [
@@ -217,6 +220,15 @@ export const roleRoutes: Record<UserRole, readonly string[]> = {
     route.myActivityScan,
     route.myvip,
     route.myAssistantKnowledge,
+    // Finanzas en consulta: cuotas, cartera, cobro jurídico, convenios y
+    // multas cuelgan de /my-fees; los gastos y la caja menor de /my-bills.
+    // El prefijo deja pasar también los formularios (/my-fees/feesall,
+    // /my-bills/expenses), que muestran un aviso al contador en vez de
+    // dejarlo crear: `useFinanceAccess`.
+    route.myfees,
+    route.myBills,
+    // Su pantalla: exporte del mes, cierre de meses y plan de cuentas.
+    route.myAccounting,
   ],
 
   [UserRole.MESSENGER]: [

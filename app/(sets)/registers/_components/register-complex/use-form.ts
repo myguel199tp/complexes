@@ -9,6 +9,7 @@ import {
   countryMap,
   phoneLengthByCountry,
 } from "@/app/helpers/longitud-telefono";
+import { PERSON_NAME } from "../text-patterns";
 
 export default function useForm() {
   const { idConjunto } = useRegisterStore();
@@ -29,12 +30,14 @@ export default function useForm() {
 
   const schema = object({
     name: string()
+      .trim()
       .required("Nombre es requerido")
-      .matches(/^[A-Za-z\s]+$/, "Solo se permiten letras y espacios"),
+      .matches(PERSON_NAME, "Usa solo letras, espacios, guion o apóstrofo"),
 
     lastName: string()
+      .trim()
       .required("Apellido es requerido")
-      .matches(/^[A-Za-z\s]+$/, "Solo se permiten letras y espacios"),
+      .matches(PERSON_NAME, "Usa solo letras, espacios, guion o apóstrofo"),
 
     numberId: string()
       .required("Identificación es requerida")

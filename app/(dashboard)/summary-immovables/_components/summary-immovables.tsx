@@ -22,6 +22,7 @@ import {
   LocationView,
   usePlacePoint,
 } from "@/app/components/ui/location-picker";
+import ListingFinance from "./mortgage/listing-finance";
 
 export default function SummaryImmovables() {
   const searchParams = useSearchParams();
@@ -327,6 +328,17 @@ export default function SummaryImmovables() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="px-3 sm:px-4 md:px-6 pb-6">
+        <ListingFinance
+          saleId={id ?? undefined}
+          ofert={data?.ofert}
+          price={data?.price}
+          administration={data?.administration}
+          currency={data?.currency}
+          loggedIn={!!storedUserId}
+        />
       </div>
 
       {showSummary && id && data?.iduser && (

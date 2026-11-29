@@ -134,62 +134,249 @@
   "_plans_features": "Características de cada plano",
   "plans_features": {
     "basic": {
-      "alianzas": {
-        "text": "Acesso a parcerias e convênios do clube",
-        "tachado": "true"
+      "citofonia": {
+        "text": "Interfone virtual, visitantes e encomendas na portaria"
       },
-      "morosidad": {
-        "text": "Proteção coletiva contra inadimplência"
+      "social": {
+        "text": "Reserva de áreas comuns"
       },
-      "marketplace": {
-        "text": "Acesso ao marketplace do clube",
-        "tachado": "true"
+      "pagos": {
+        "text": "Taxas condominiais e registro de pagamentos"
       },
-      "red": {
-        "text": "Participação na rede privada de conjuntos",
-        "tachado": "false"
+      "noticias": {
+        "text": "Notícias no mural digital (5 por mês)"
+      },
+      "agente": {
+        "text": "Lary, assistente com IA (5 consultas por mês)"
+      },
+      "pqr": {
+        "text": "Solicitações, queixas e reclamações (PQR)"
+      },
+      "documentos": {
+        "text": "Documentos do condomínio (5 por mês)"
+      },
+      "comunicaciones": {
+        "text": "Mensagens para todo o condomínio pelo chat (10 envios por mês)"
+      },
+      "pazsalvos": {
+        "text": "Certidão de quitação (8 por unidade por mês)"
+      },
+      "gastos": {
+        "text": "Registro de despesas (aprovações dos últimos 90 dias)"
+      },
+      "mantenimientos": {
+        "text": "Avisos de manutenção"
+      },
+      "familiares": {
+        "text": "Familiares cadastrados (1 por proprietário)"
+      },
+      "colaboradores": {
+        "text": "Equipe do condomínio com horários e turnos"
+      },
+      "inmuebles": {
+        "text": "Venda ou aluguel de imóveis (cada anúncio é pago)"
+      },
+      "vacacional": {
+        "text": "Aluguel por temporada (até 2 anúncios por morador)"
+      },
+      "video": {
+        "text": "Vídeo nos anúncios (pago por anúncio)"
+      },
+      "aliados": {
+        "text": "Parceiros B2C e fornecedores B2B"
+      },
+      "historial": {
+        "text": "Histórico completo no primeiro ano; depois, sem a manutenção anual, os últimos 6 meses"
       },
       "soporte": {
-        "text": "Suporte padrão da plataforma",
-        "tachado": "false"
+        "text": "Suporte padrão da plataforma"
       }
     },
     "gold": {
-      "alianzas": {
-        "text": "Acesso a parcerias e convênios do clube"
+      "citofonia": {
+        "text": "Interfone virtual, visitantes e encomendas na portaria"
       },
-      "morosidad": {
-        "text": "Proteção básica contra inadimplência"
+      "social": {
+        "text": "Reserva de áreas comuns"
       },
-      "marketplace": {
-        "text": "Acesso ao marketplace do clube"
+      "pagos": {
+        "text": "Taxas condominiais e registro de pagamentos"
       },
-      "red": {
-        "text": "Participação ativa na rede privada de conjuntos",
-        "tachado": "true"
+      "noticias": {
+        "text": "Notícias no mural digital (15 por mês)"
+      },
+      "agente": {
+        "text": "Lary, assistente com IA (70 consultas por mês)"
+      },
+      "pqr": {
+        "text": "Solicitações, queixas e reclamações (PQR)"
+      },
+      "documentos": {
+        "text": "Documentos do condomínio (15 por mês)"
+      },
+      "comunicaciones": {
+        "text": "Mensagens para todo o condomínio pelo chat (18 envios por mês)"
+      },
+      "pazsalvos": {
+        "text": "Certidão de quitação (18 por unidade por mês)"
+      },
+      "gastos": {
+        "text": "Registro de despesas com todo o histórico de aprovações"
+      },
+      "mantenimientos": {
+        "text": "Avisos de manutenção"
+      },
+      "familiares": {
+        "text": "Familiares cadastrados (2 por proprietário)"
+      },
+      "colaboradores": {
+        "text": "Equipe do condomínio com horários e turnos"
+      },
+      "inmuebles": {
+        "text": "Venda ou aluguel de imóveis (1 anúncio grátis por vez; os demais são pagos)"
+      },
+      "vacacional": {
+        "text": "Aluguel por temporada (até 5 anúncios por morador)"
+      },
+      "video": {
+        "text": "Vídeo nos anúncios (pago por anúncio)"
+      },
+      "aliados": {
+        "text": "Parceiros B2C e fornecedores B2B"
+      },
+      "historial": {
+        "text": "Histórico completo"
+      },
+      "publicidad": {
+        "text": "Menos publicidade: sem anúncios em tela cheia"
       },
       "soporte": {
-        "text": "Suporte prioritário"
+        "text": "Suporte padrão da plataforma"
+      },
+      "cartera": {
+        "text": "Inadimplência: quem deve e cobrança à unidade (1 por unidade por mês)"
+      },
+      "juridico": {
+        "text": "Cobrança judicial e auditoria das taxas"
+      },
+      "chatGrupos": {
+        "text": "Chat de grupos do condomínio"
+      },
+      "foro": {
+        "text": "Fórum de moradores com enquetes"
+      },
+      "tareas": {
+        "text": "Quadro de tarefas para a equipe"
+      },
+      "parqueaderos": {
+        "text": "Aluguel de vagas de garagem"
+      },
+      "locales": {
+        "text": "Lojas comerciais do condomínio"
+      },
+      "convenios": {
+        "text": "Convênios de arrecadação bancária"
       }
     },
     "platinum": {
-      "reparto": {
-        "text": "Prioridade máxima na divisão de benefícios do clube"
+      "citofonia": {
+        "text": "Interfone virtual, visitantes e encomendas na portaria"
       },
-      "alianzas": {
-        "text": "Acesso preferencial a parcerias e convênios do clube"
+      "social": {
+        "text": "Reserva de áreas comuns"
       },
-      "morosidad": {
-        "text": "Proteção avançada contra inadimplência"
+      "pagos": {
+        "text": "Taxas condominiais e registro de pagamentos"
       },
-      "marketplace": {
-        "text": "Acesso preferencial ao marketplace do clube"
+      "noticias": {
+        "text": "Notícias no mural digital, sem limite"
       },
-      "red": {
-        "text": "Participação estratégica na rede privada de conjuntos"
+      "agente": {
+        "text": "Lary, assistente com IA (210 consultas por mês)"
+      },
+      "pqr": {
+        "text": "Solicitações, queixas e reclamações (PQR)"
+      },
+      "documentos": {
+        "text": "Documentos do condomínio (30 por mês)"
+      },
+      "comunicaciones": {
+        "text": "Mensagens para todo o condomínio pelo chat (30 envios por mês)"
+      },
+      "pazsalvos": {
+        "text": "Certidão de quitação (27 por unidade por mês)"
+      },
+      "gastos": {
+        "text": "Registro de despesas com todo o histórico de aprovações"
+      },
+      "mantenimientos": {
+        "text": "Avisos de manutenção"
+      },
+      "familiares": {
+        "text": "Familiares cadastrados (4 por proprietário)"
+      },
+      "colaboradores": {
+        "text": "Equipe do condomínio com horários e turnos"
+      },
+      "inmuebles": {
+        "text": "Venda ou aluguel de imóveis (2 anúncios grátis por vez; os demais são pagos)"
+      },
+      "vacacional": {
+        "text": "Aluguel por temporada (até 15 anúncios por morador)"
+      },
+      "video": {
+        "text": "Vídeo nos anúncios incluído"
+      },
+      "aliados": {
+        "text": "Parceiros B2C e fornecedores B2B"
+      },
+      "historial": {
+        "text": "Histórico completo"
+      },
+      "publicidad": {
+        "text": "Publicidade mínima: só nas seções de compras"
       },
       "soporte": {
-        "text": "Suporte premium prioritário"
+        "text": "Suporte prioritário da plataforma"
+      },
+      "cartera": {
+        "text": "Inadimplência: quem deve e cobrança à unidade (2 por unidade por mês)"
+      },
+      "juridico": {
+        "text": "Cobrança judicial e auditoria das taxas"
+      },
+      "chatGrupos": {
+        "text": "Chat de grupos do condomínio"
+      },
+      "foro": {
+        "text": "Fórum de moradores com enquetes"
+      },
+      "tareas": {
+        "text": "Quadro de tarefas para a equipe"
+      },
+      "parqueaderos": {
+        "text": "Aluguel de vagas de garagem"
+      },
+      "locales": {
+        "text": "Lojas comerciais do condomínio"
+      },
+      "convenios": {
+        "text": "Convênios de arrecadação bancária"
+      },
+      "asambleas": {
+        "text": "Assembleia com presença, procurações e votações"
+      },
+      "consejo": {
+        "text": "Conselho: reuniões, atas assinadas e convivência"
+      },
+      "camaras": {
+        "text": "Câmeras, gravações e leitura de placas"
+      },
+      "whatsapp": {
+        "text": "Avisos por WhatsApp (1.000 por mês)"
+      },
+      "hogar": {
+        "text": "Casa inteligente (Smart Life) pelo app e com a Lary"
       }
     }
   },
@@ -407,12 +594,12 @@
     {
       "icon": "🏘️",
       "title": "Comunidade",
-      "text": "Atividades, fóruns e espaços digitais para que os vizinhos participem, opinem e organizem iniciativas do condomínio."
+      "text": "Atividades, notícias e espaços digitais para os vizinhos participarem e organizarem iniciativas do condomínio; a partir do Ouro, também fórum."
     },
     {
       "icon": "🏖️",
       "title": "Aluguel de temporada",
-      "text": "Anuncie seu imóvel para estadias curtas ou reserve um. Confirme ou cancele reservas pelo app, e o condomínio recebe um incentivo semestral."
+      "text": "Anuncie sua casa para estadias curtas ou reserve uma, e confirme ou cancele as reservas pelo app."
     },
     {
       "icon": "💰",
@@ -422,12 +609,12 @@
     {
       "icon": "📞",
       "title": "Interfonia Virtual",
-      "text": "A portaria liga para você pelo WhatsApp para autorizar visitas, sem interfones físicos. Atenda pelo celular mesmo fora de casa."
+      "text": "A portaria avisa você no app para autorizar visitas, sem interfones físicos: você atende pelo celular mesmo fora de casa. No Platina, também pelo WhatsApp."
     },
     {
       "icon": "👥",
       "title": "Gestão de usuários",
-      "text": "Cadastre até quatro usuários adicionais por unidade —familiares ou inquilinos—, cada um com acesso conforme seu papel."
+      "text": "Cadastre seus familiares —1, 2 ou 4 por proprietário conforme o plano—, cada um com acesso de acordo com seu papel."
     },
     {
       "icon": "📢",
@@ -483,8 +670,8 @@
       "text": "Assembleias virtuais com votações, enquetes e resultados em gráficos, sem necessidade de videochamadas."
     },
     {
-      "title": "Registro de aluguéis externos",
-      "text": "Registre estadias do Airbnb, Booking ou outras plataformas e crie acessos temporários para os hóspedes."
+      "title": "Aluguel por temporada fora do condomínio",
+      "text": "Anuncie também para estadias curtas um imóvel que não fica no condomínio, como um sítio ou uma casa de praia."
     },
     {
       "title": "Assistente com inteligência artificial",
@@ -508,7 +695,7 @@
     },
     {
       "title": "Câmeras de segurança",
-      "text": "Consulte as câmeras do condomínio pela plataforma, junto com o restante da operação de segurança."
+      "text": "Consulte as câmeras do condomínio e suas gravações pela plataforma, com leitura de placas sob demanda."
     },
     {
       "title": "Reserva de áreas comuns",
@@ -524,7 +711,7 @@
     },
     {
       "title": "Assinatura digital",
-      "text": "Assine documentos, atas e contratos de forma eletrônica, registrando quem assinou e quando."
+      "text": "Assinatura eletrônica das atas do conselho, com registro de quem assinou e quando."
     },
     {
       "title": "Conselho administrativo",
@@ -535,16 +722,16 @@
       "text": "Alertas de emergência, plano de evacuação e protocolos à mão de moradores e portaria quando cada segundo conta."
     },
     {
-      "title": "Contratos",
-      "text": "Centralize os contratos do condomínio com suas datas, responsáveis e vencimentos, para que nenhum seja renovado por descuido."
+      "title": "Contratos de aluguel",
+      "text": "O proprietário registra o contrato com o inquilino —aluguel, datas e apólice— e o inquilino abre suas solicitações sobre o imóvel."
     },
     {
-      "title": "Orçamento e despesas",
-      "text": "Registre as despesas do condomínio e compare-as com o orçamento aprovado, com relatórios claros para a assembleia."
+      "title": "Despesas do condomínio",
+      "text": "Registre as despesas com o comprovante e, se o condomínio tiver quem as aprove, elas passam por aprovação antes do pagamento."
     },
     {
-      "title": "Taxas e pagamentos online",
-      "text": "Os proprietários consultam sua taxa condominial e pagam online pela plataforma, com registro automático do pagamento."
+      "title": "Taxas e pagamentos",
+      "text": "Os proprietários consultam a taxa condominial e informam o pagamento com o comprovante; a administração o confere."
     },
     {
       "title": "Lojas e salas comerciais",
@@ -564,15 +751,15 @@
     },
     {
       "title": "Funcionários e turnos",
-      "text": "Administre a equipe do condomínio: dados, turnos e férias, com a informação trabalhista centralizada."
+      "text": "Gerencie a equipe do condomínio: dados, horário semanal, turnos extras e desligamento, com as informações trabalhistas centralizadas."
     },
     {
-      "title": "Convênios",
-      "text": "Acordos e benefícios negociados para os moradores do condomínio, visíveis na plataforma."
+      "title": "Convênios de arrecadação",
+      "text": "Convênios com bancos para arrecadar as taxas, com uma referência de pagamento para cada unidade."
     },
     {
       "title": "Estacionamento",
-      "text": "Controle de vagas, atribuição por unidade e gestão de vagas para visitantes."
+      "text": "Inventário de vagas por unidade e estacionamento de visitantes; a partir do Ouro, aluguel de vagas para moradores e externos."
     },
     {
       "title": "Multas e sanções",

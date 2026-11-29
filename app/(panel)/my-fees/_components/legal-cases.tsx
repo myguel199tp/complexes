@@ -17,6 +17,7 @@ import {
   STAGE_NEEDS_LAWYER,
 } from "../services/legalCollectionService";
 import { Button, InputField } from "@/app/components/ui/form";
+import { useFinanceAccess } from "@/app/hooks/useFinanceAccess";
 import {
   useCloseLegalCaseMutation,
   useLegalCasesQuery,
@@ -76,6 +77,10 @@ export default function LegalCases() {
 
   const advance = useUpdateLegalCaseMutation();
   const closeCase = useCloseLegalCaseMutation();
+
+  // El contador abre el expediente; avanzar de etapa y cerrar son de la
+  // administración.
+  const { canManage } = useFinanceAccess();
 
   const [detail, setDetail] = useState<LegalCase | null>(null);
   const [closing, setClosing] = useState<LegalCase | null>(null);
@@ -159,7 +164,7 @@ export default function LegalCases() {
         Expediente
       </button>
 
-      {item.isOpen && NEXT_STAGE[item.status] && (
+      {canManage && item.isOpen && NEXT_STAGE[item.status] && (
         <button
           onClick={() => startAdvance(item)}
           disabled={advance.isPending}
@@ -169,7 +174,7 @@ export default function LegalCases() {
         </button>
       )}
 
-      {item.isOpen && (
+      {canManage && item.isOpen && (
         <button
           onClick={() => {
             setClosing(item);
