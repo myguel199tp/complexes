@@ -2,7 +2,9 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import { LuCalculator, LuLogIn, LuWallet } from "react-icons/lu";
 import { route } from "@/app/_domain/constants/routes";
+import { Button } from "@/app/components/ui/form";
 import MortgageSimulator from "./mortgage-simulator";
 
 /** `ofert` del anuncio: "1" es venta; lo demás, arriendo. */
@@ -50,24 +52,37 @@ export default function ListingFinance({
 
   if (ofert !== SALE_OFFER) {
     return (
-      <section className="rounded-2xl bg-slate-50 dark:bg-gray-800 p-4 sm:p-6">
-        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">Lo que pagarías al mes</h2>
-        <ul className="space-y-1.5 text-sm">
-          <li className="flex justify-between gap-2">
-            <span className="text-gray-700 dark:text-gray-300">Canon de arriendo</span>
-            <span className="tabular-nums font-semibold text-gray-900 dark:text-gray-100">{pesos(amount)}</span>
-          </li>
-          <li className="flex justify-between gap-2">
-            <span className="text-gray-700 dark:text-gray-300">Administración</span>
-            <span className="tabular-nums font-semibold text-gray-900 dark:text-gray-100">
+      <section
+        aria-labelledby="rent-title"
+        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      >
+        <header className="flex items-center gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+          <span
+            aria-hidden
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-50 text-cyan-700"
+          >
+            <LuWallet size={20} />
+          </span>
+          <h2 id="rent-title" className="text-base font-bold text-slate-900 sm:text-lg">
+            Lo que pagarías al mes
+          </h2>
+        </header>
+        <dl className="divide-y divide-slate-100 px-5 text-sm sm:px-6">
+          <div className="flex justify-between gap-2 py-3">
+            <dt className="text-slate-600">Canon de arriendo</dt>
+            <dd className="font-semibold tabular-nums text-slate-900">{pesos(amount)}</dd>
+          </div>
+          <div className="flex justify-between gap-2 py-3">
+            <dt className="text-slate-600">Administración</dt>
+            <dd className={admin ? "font-semibold tabular-nums text-slate-900" : "text-slate-500"}>
               {admin ? pesos(admin) : "No informada"}
-            </span>
-          </li>
-          <li className="flex justify-between gap-2 border-t border-gray-300 dark:border-gray-600 pt-1.5">
-            <span className="font-semibold text-gray-900 dark:text-gray-100">Total al mes</span>
-            <span className="tabular-nums font-bold text-gray-900 dark:text-white">{pesos(amount + admin)}</span>
-          </li>
-        </ul>
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2 py-3.5">
+            <dt className="font-semibold text-slate-900">Total al mes</dt>
+            <dd className="text-lg font-bold tabular-nums text-slate-900">{pesos(amount + admin)}</dd>
+          </div>
+        </dl>
       </section>
     );
   }
@@ -77,24 +92,29 @@ export default function ListingFinance({
   }
 
   return (
-    <section className="rounded-2xl border border-gray-300 dark:border-gray-700 bg-slate-50 dark:bg-gray-800 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-      <div className="text-3xl" aria-hidden>
-        🏦
-      </div>
+    <section className="flex flex-col items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
+      <span
+        aria-hidden
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cyan-50 text-cyan-700"
+      >
+        <LuCalculator size={22} />
+      </span>
       <div className="flex-1">
-        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Simula tu crédito hipotecario</h2>
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <h2 className="text-base font-bold text-slate-900 sm:text-lg">Simula tu crédito hipotecario</h2>
+        <p className="text-sm text-slate-500">
           Inicia sesión para calcular la cuota mensual de este inmueble, los ingresos que necesitas y recibir en tu
           correo lo que pagarías mes a mes.
         </p>
       </div>
-      <button
-        type="button"
+      <Button
+        colVariant="primary"
+        rounded="sm"
+        leftIcon={<LuLogIn size={16} aria-hidden />}
         onClick={() => router.push(route.auth)}
-        className="rounded-lg bg-rose-600 hover:bg-rose-700 px-5 py-2.5 text-sm font-bold text-white transition whitespace-nowrap"
+        className="whitespace-nowrap"
       >
         Iniciar sesión
-      </button>
+      </Button>
     </section>
   );
 }

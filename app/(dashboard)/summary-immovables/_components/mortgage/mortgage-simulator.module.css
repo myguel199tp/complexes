@@ -1,0 +1,68 @@
+/*
+ * Deslizadores del simulador. El input nativo con `accent-color` se ve distinto
+ * en cada navegador y la parte llena casi no se nota; aquí la pista es el
+ * propio input y `--fill` (0–100 %) pinta lo recorrido.
+ */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #0891b2 0%,
+    #0891b2 var(--fill, 0%),
+    #e2e8f0 var(--fill, 0%),
+    #e2e8f0 100%
+  );
+  cursor: pointer;
+  outline: none;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0891b2;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.25);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0891b2;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.25);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.range::-moz-range-track {
+  background: transparent;
+}
+
+.range:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.range:hover::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(8 145 178 / 0.25);
+}
+
+.range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgb(8 145 178 / 0.25);
+}
